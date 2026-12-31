@@ -54,7 +54,6 @@ class AboutFragment : Fragment() {
             startActivitySafe(BASE_PROJECT_GITHUB_URI.createViewIntent())
         }
 
-        }
     }
 
     companion object {
