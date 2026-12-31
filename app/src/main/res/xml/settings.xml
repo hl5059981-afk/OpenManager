@@ -839,6 +839,13 @@
         app:layout="@layout/preference_category_mp"
         app:iconSpaceReserved="false">
 
+        <SwitchPreferenceCompat
+            android:key="pref_liquid_glass"
+            android:title="@string/settings_liquid_glass_title"
+            android:summary="@string/settings_liquid_glass_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="true" />
+
         <me.zhanghai.android.files.settings.LocalePreference
             android:key="@string/pref_key_locale"
             android:title="@string/settings_locale_title"
@@ -850,30 +857,13 @@
             android:summary="@string/settings_view_error_logs_summary"
             app:iconSpaceReserved="true" />
 
-        <SwitchPreferenceCompat
-            android:key="@string/pref_key_auto_check_updates"
-            android:title="@string/settings_auto_check_updates_title"
-            android:summary="@string/settings_auto_check_updates_summary"
-            android:defaultValue="@bool/pref_default_value_auto_check_updates"
-            app:iconSpaceReserved="true" />
-
-        <me.zhanghai.android.files.settings.LongClickPreference
+<me.zhanghai.android.files.settings.LongClickPreference
             android:key="@string/pref_key_check_for_update"
             android:title="@string/settings_check_update_title"
             android:summary="@string/settings_check_update_summary"
             app:iconSpaceReserved="true" />
 
-        <Preference
-            android:key="key_telegram_channel"
-            android:title="@string/about_telegram_title"
-            android:summary="@string/about_telegram_summary"
-            app:iconSpaceReserved="true">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="https://t.me/yOpenManager" />
-        </Preference>
-
-        <Preference
+<Preference
             android:key="@string/pref_key_acknowledgement"
             android:title="@string/settings_acknowledgement_title"
             android:summary="@string/settings_acknowledgement_summary"
