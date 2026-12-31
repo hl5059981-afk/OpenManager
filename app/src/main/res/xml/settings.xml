@@ -846,13 +846,6 @@
             android:defaultValue="false"
             app:iconSpaceReserved="true" />
 
-        <SwitchPreferenceCompat
-            android:key="@string/pref_key_auto_check_updates"
-            android:title="@string/settings_auto_check_updates_title"
-            android:summary="@string/settings_auto_check_updates_summary"
-            android:defaultValue="@bool/pref_default_value_auto_check_updates"
-            app:iconSpaceReserved="true" />
-
         <me.zhanghai.android.files.settings.LocalePreference
             android:key="@string/pref_key_locale"
             android:title="@string/settings_locale_title"
