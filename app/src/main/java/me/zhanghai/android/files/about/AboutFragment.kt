@@ -43,20 +43,6 @@ class AboutFragment : Fragment() {
         binding.cardDonate.visibility = View.GONE
 
         // Project information and licenses.
-        binding.versionLayout.setOnClickListener {
-            me.zhanghai.android.files.update.UpdateChecker.checkUpdate(requireActivity(), isManual = true)
-        }
-        binding.checkUpdateLayout.setOnClickListener {
-            me.zhanghai.android.files.update.UpdateChecker.checkUpdate(requireActivity(), isManual = true)
-        }
-        // Hold: how often updates are looked for (owner request), as in Settings.
-        for (row in listOf(binding.versionLayout, binding.checkUpdateLayout)) {
-            row.setOnLongClickListener {
-                me.zhanghai.android.files.util.Haptics.longPress(it)
-                me.zhanghai.android.files.update.UpdateChecker.showFrequencyDialog(requireActivity())
-                true
-            }
-        }
         binding.gitHubLayout.setOnClickListener { startActivitySafe(GITHUB_URI.createViewIntent()) }
         binding.licensesLayout.setOnClickListener { LicensesDialogFragment.show(this) }
         binding.privacyPolicyLayout.setOnClickListener {
@@ -68,14 +54,6 @@ class AboutFragment : Fragment() {
             startActivitySafe(BASE_PROJECT_GITHUB_URI.createViewIntent())
         }
 
-        val scrollToAcknowledgements = activity.intent.getBooleanExtra(
-            AboutActivity.EXTRA_SCROLL_TO_ACKNOWLEDGEMENTS,
-            false
-        )
-        if (scrollToAcknowledgements) {
-            binding.scrollView.post {
-                binding.scrollView.smoothScrollTo(0, binding.baseProjectNote.top)
-            }
         }
     }
 
