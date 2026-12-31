@@ -855,21 +855,7 @@
             android:key="@string/pref_key_view_error_logs"
             android:title="@string/settings_view_error_logs_title"
             android:summary="@string/settings_view_error_logs_summary"
-            app:iconSpaceReserved="true" />
-
-<me.zhanghai.android.files.settings.LongClickPreference
-            android:key="@string/pref_key_check_for_update"
-            android:title="@string/settings_check_update_title"
-            android:summary="@string/settings_check_update_summary"
-            app:iconSpaceReserved="true" />
-
-<Preference
-            android:key="@string/pref_key_acknowledgement"
-            android:title="@string/settings_acknowledgement_title"
-            android:summary="@string/settings_acknowledgement_summary"
-            app:iconSpaceReserved="true" />
-
-        <me.zhanghai.android.files.vault.HoldPreference
+            app:iconSpaceReserved="true" /><me.zhanghai.android.files.vault.HoldPreference
             android:key="@string/pref_key_about_settings"
             android:title="@string/about_title"
             android:summary="OpenManager v1.0.0"
