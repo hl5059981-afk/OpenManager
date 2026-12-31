@@ -43,7 +43,7 @@ object LiquidGlassEffect {
         }
     }
 
-    private inline fun visit(view: View, action: (View) -> Unit) {
+    private fun visit(view: View, action: (View) -> Unit) {
         action(view)
         if (view is ViewGroup) {
             for (index in 0 until view.childCount) visit(view.getChildAt(index), action)
