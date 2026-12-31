@@ -82,7 +82,7 @@ class AboutFragment : Fragment() {
     companion object {
         private val GITHUB_URI by lazy { Uri.parse("https://github.com/hl5059981-afk/OpenManager") }
         private val PRIVACY_POLICY_URI by lazy {
-            Uri.parse("https://github.com/uamo11/OpenManager/blob/main/PRIVACY.md")
+            Uri.parse("https://github.com/hl5059981-afk/OpenManager/blob/mod/PRIVACY.md")
         }
         private val BASE_PROJECT_GITHUB_URI by lazy {
             Uri.parse("https://github.com/zhanghai/MaterialFiles")
