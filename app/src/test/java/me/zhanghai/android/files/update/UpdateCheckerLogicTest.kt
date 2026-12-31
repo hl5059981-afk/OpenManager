@@ -278,13 +278,13 @@ class UpdateCheckerLogicTest {
     }
 
     @Test
-    fun testAutoUpdateDefaultIsOnAndToggleableInSettings() {
+    fun testAutoUpdateIsOptInAndToggleableInSettings() {
         val prefsFile = resolveMainFile("res/values/donottranslate_prefs.xml")
         assertTrue("donottranslate_prefs.xml must exist", prefsFile.exists())
         val prefsXml = prefsFile.readText()
         assertTrue(
-            "pref_default_value_auto_check_updates must default to true",
-            prefsXml.contains("<bool name=\"pref_default_value_auto_check_updates\">true</bool>")
+            "pref_default_value_auto_check_updates must default to false",
+            prefsXml.contains("<bool name=\"pref_default_value_auto_check_updates\">false</bool>")
         )
 
         val settingsFile = resolveMainFile("res/xml/settings.xml")
