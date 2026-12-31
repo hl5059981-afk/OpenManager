@@ -91,7 +91,7 @@ data class ReleaseInfo(
 )
 
 object UpdateChecker {
-    const val GITHUB_REPO = "uamo11/OpenManager"
+    const val GITHUB_REPO = "hl5059981-afk/OpenManager"
     const val GITHUB_RELEASES_LIST_URL = "https://api.github.com/repos/$GITHUB_REPO/releases?per_page=20"
     const val GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/$GITHUB_REPO/releases/latest"
     const val GITHUB_RELEASES_ATOM_URL = "https://github.com/$GITHUB_REPO/releases.atom"
