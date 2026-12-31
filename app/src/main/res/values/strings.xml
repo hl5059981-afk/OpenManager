@@ -7,7 +7,7 @@
 
 <resources>
 
-    <string name="app_name" translatable="false">OpenManager</string>
+    <string name="app_name" translatable="false">OpenManager Mod</string>
 
     <string name="close">Close</string>
     <string name="clear">Clear</string>
@@ -964,7 +964,7 @@
     <string name="about_title">About</string>
     <string name="about_version_title">Version</string>
     <string name="about_github_title">Project on GitHub</string>
-    <string name="about_github_summary" translatable="false">github.com/uamo11/OpenManager</string>
+    <string name="about_github_summary" translatable="false">github.com/hl5059981-afk/OpenManager</string>
     <string name="about_licenses_title">Open source licenses</string>
     <string name="about_privacy_policy_title">Privacy policy</string>
     <string name="about_author_title">OpenManager Author</string>
@@ -3198,7 +3198,7 @@
         <item quantity="other">PID: %1$d · %2$d processes</item>
     </plurals>
     <string name="about_telegram_title">Telegram channel</string>
-    <string name="about_telegram_summary" translatable="false">t.me/yOpenManager</string>
+    <string name="about_telegram_summary" translatable="false"></string>
     <string name="script_exec_conflict_run_parallel">Run alongside</string>
     <string name="script_exec_notification_running_many">Running: %1$s (+%2$d more)</string>
     <string name="om_term_close_this_session">Close this session</string>
