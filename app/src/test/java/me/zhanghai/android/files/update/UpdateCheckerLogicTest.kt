@@ -290,10 +290,9 @@ class UpdateCheckerLogicTest {
         val settingsFile = resolveMainFile("res/xml/settings.xml")
         assertTrue("settings.xml must exist", settingsFile.exists())
         val settingsXml = settingsFile.readText()
-        assertTrue(
-            "Settings must expose SwitchPreferenceCompat for pref_key_auto_check_updates",
-            settingsXml.contains("<SwitchPreferenceCompat") &&
-                settingsXml.contains("@string/pref_key_auto_check_updates")
+        assertFalse(
+            "Automatic update controls must not be exposed in settings",
+            settingsXml.contains("@string/pref_key_auto_check_updates")
         )
     }
 
