@@ -16,7 +16,13 @@ import java.util.WeakHashMap
  * text, icons, file thumbnails and interactive content are never alpha-dimmed.
  */
 object LiquidGlassEffect {
-    private val originalTints = WeakHashMap<View, ColorStateList?>()
+    private data class OriginalSurfaceState(
+        val tint: ColorStateList?,
+        val tintMode: PorterDuff.Mode?,
+        val elevation: Float
+    )
+
+    private val originalStates = WeakHashMap<View, OriginalSurfaceState>()
     private val surfaceNames = setOf(
         "Toolbar", "MaterialToolbar", "MaterialCardView", "NavigationView",
         "BottomNavigationView", "TabLayout", "AppBarLayout", "Chip"
@@ -26,8 +32,12 @@ object LiquidGlassEffect {
         visit(root) { view ->
             if (view.javaClass.simpleName !in surfaceNames || view.background == null) return@visit
             if (enabled) {
-                if (!originalTints.containsKey(view)) {
-                    originalTints[view] = view.backgroundTintList
+                if (!originalStates.containsKey(view)) {
+                    originalStates[view] = OriginalSurfaceState(
+                        tint = view.backgroundTintList,
+                        tintMode = view.backgroundTintMode,
+                        elevation = view.elevation
+                    )
                 }
                 val night = (view.resources.configuration.uiMode and
                     android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
@@ -37,8 +47,11 @@ object LiquidGlassEffect {
                 view.backgroundTintMode = PorterDuff.Mode.SRC_ATOP
                 view.backgroundTintList = ColorStateList.valueOf(overlay)
                 view.elevation = maxOf(view.elevation, view.resources.displayMetrics.density * 2f)
-            } else if (originalTints.containsKey(view)) {
-                view.backgroundTintList = originalTints.remove(view)
+            } else {
+                val original = originalStates.remove(view) ?: return@visit
+                view.backgroundTintList = original.tint
+                view.backgroundTintMode = original.tintMode
+                view.elevation = original.elevation
             }
         }
     }
