@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Internal preference key; this value is intentionally identical in every locale. -->
+    <string name="pref_key_liquid_glass">pref_liquid_glass</string>
+</resources>
