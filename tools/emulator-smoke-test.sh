@@ -39,6 +39,7 @@ if [ -z "$APP_ID" ]; then
     exit 1
 fi
 echo ">>> APK application ID: $APP_ID"
+export APP_ID
 
 # Install APK
 echo ">>> Installing APK onto emulator..."
