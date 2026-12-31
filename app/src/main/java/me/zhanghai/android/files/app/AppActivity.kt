@@ -89,6 +89,9 @@ abstract class AppActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        val glassEnabled = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+            .getBoolean("pref_liquid_glass", false)
+        LiquidGlassEffect.apply(window.decorView, glassEnabled)
         // Any screen can answer SSH/SFTP host key and password questions from network threads.
         me.zhanghai.android.files.terminal.remote.RemotePrompter.attach(this)
         if (PerformanceModeManager.isEnabled) {
