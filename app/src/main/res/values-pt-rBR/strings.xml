@@ -999,4 +999,6 @@
     <string name="om_pdf_annot_not_writable">Este arquivo não pode ser alterado onde está. Você pode salvar uma cópia com suas anotações.</string>
     <string name="om_pdf_annot_save_failed">Não foi possível salvar as anotações: %1$s</string>
     <string name="om_pdf_annot_left_apart">A nova versão não conseguiu substituir o documento. Ela está completa na mesma pasta, com o nome “%1$s”.</string>
+    <string name="settings_liquid_glass_title">Vidro líquido</string>
+    <string name="settings_liquid_glass_summary">Ativa um efeito de vidro translúcido nas barras de ferramentas, cartões e superfícies de navegação.</string>
 </resources>
