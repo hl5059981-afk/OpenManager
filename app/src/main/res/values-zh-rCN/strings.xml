@@ -934,4 +934,6 @@
     <string name="om_pdf_annot_not_writable">无法在原位置更改此文件。您可以保存带有批注的副本。</string>
     <string name="om_pdf_annot_save_failed">无法保存批注：%1$s</string>
     <string name="om_pdf_annot_left_apart">新版本未能替换原文档。完整文件位于同一文件夹中，名为“%1$s”。</string>
+    <string name="settings_liquid_glass_title">液态玻璃</string>
+    <string name="settings_liquid_glass_summary">为工具栏、卡片和导航表面启用半透明玻璃质感</string>
 </resources>
