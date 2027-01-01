@@ -840,14 +840,7 @@
         app:iconSpaceReserved="false">
 
         <SwitchPreferenceCompat
-            android:key="pref_liquid_glass"
-            android:title="@string/settings_liquid_glass_title"
-            android:summary="@string/settings_liquid_glass_summary"
-            android:defaultValue="false"
-            app:iconSpaceReserved="true" />
-
-        <SwitchPreferenceCompat
-            android:key="pref_liquid_glass"
+            android:key="@string/pref_key_liquid_glass"
             android:title="@string/settings_liquid_glass_title"
             android:summary="@string/settings_liquid_glass_summary"
             android:defaultValue="false"
