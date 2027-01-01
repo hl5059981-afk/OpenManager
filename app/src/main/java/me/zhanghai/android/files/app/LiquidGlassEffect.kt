@@ -12,6 +12,7 @@ import android.graphics.ColorFilter
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.RectF
@@ -52,6 +53,7 @@ object LiquidGlassEffect {
     private data class OriginalState(
         val background: Drawable?,
         val tint: ColorStateList?,
+        val tintMode: PorterDuff.Mode?,
         val elevation: Float,
         val clipToOutline: Boolean
     )
@@ -93,6 +95,7 @@ object LiquidGlassEffect {
             originals[view] = OriginalState(
                 background = view.background,
                 tint = view.backgroundTintList,
+                tintMode = view.backgroundTintMode,
                 elevation = view.elevation,
                 clipToOutline = view.clipToOutline
             )
@@ -181,6 +184,7 @@ object LiquidGlassEffect {
             val original = originals.remove(view) ?: return
             view.background = original.background
             view.backgroundTintList = original.tint
+            view.backgroundTintMode = original.tintMode
             view.elevation = original.elevation
             view.clipToOutline = original.clipToOutline
         }
