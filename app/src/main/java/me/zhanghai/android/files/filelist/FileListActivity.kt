@@ -508,9 +508,6 @@ open class FileListActivity : AppActivity() {
     override fun onStart() {
         super.onStart()
         me.zhanghai.android.files.extensions.OmThemeManager.addThemeChangeListener(themeChangeListener)
-        // Every time the app is opened, also when Android kept it in memory, and in Ultra RAM mode
-        // too: the check is one small request after the first frame.
-        me.zhanghai.android.files.update.UpdateChecker.checkOnForeground(this)
     }
 
     override fun onStop() {

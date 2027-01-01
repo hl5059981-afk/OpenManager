@@ -192,21 +192,6 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
             true
         }
 
-        findPreference<Preference>(getString(R.string.pref_key_check_for_update))?.setOnPreferenceClickListener {
-            me.zhanghai.android.files.update.UpdateChecker.checkUpdate(requireActivity(), isManual = true) {
-                if (isAdded) {
-                    refreshUpdateCheckSummary()
-                }
-            }
-            true
-        }
-        // Hold: how often the app looks for updates by itself (every opening, every 2 days…).
-        findPreference<LongClickPreference>(getString(R.string.pref_key_check_for_update))?.onLongClick = {
-            me.zhanghai.android.files.update.UpdateChecker.showFrequencyDialog(requireActivity()) {
-                if (isAdded) refreshUpdateCheckSummary()
-            }
-        }
-        refreshUpdateCheckSummary()
 
         findPreference<Preference>(getString(R.string.pref_key_view_error_logs))?.setOnPreferenceClickListener {
             val logsDir = me.zhanghai.android.files.app.CrashHandler.ensureLogsDirectory()
@@ -227,12 +212,6 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
                 requireContext().startActivitySafe(me.zhanghai.android.files.about.AboutActivity::class.createIntent())
                 true
             }
-        }
-
-        // Every open source project OpenManager uses, Material Files among them.
-        findPreference<Preference>(getString(R.string.pref_key_acknowledgement))?.setOnPreferenceClickListener {
-            me.zhanghai.android.files.ui.LicensesDialogFragment.show(this)
-            true
         }
 
         findPreference<Preference>(getString(R.string.pref_key_user_agreement))?.setOnPreferenceClickListener {
@@ -813,46 +792,6 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         CustomThemeHelper.sync()
     }
 
-    private fun refreshUpdateCheckSummary() {
-        val ctx = context ?: return
-        me.zhanghai.android.files.update.UpdateChecker.ensureAutoUpdateDefaultMigrated(ctx)
-        findPreference<SwitchPreferenceCompat>(
-            getString(R.string.pref_key_auto_check_updates)
-        )?.apply {
-            isChecked = Settings.AUTO_CHECK_UPDATES.valueCompat
-            summary = if (isChecked) {
-                getString(
-                    R.string.om_update_frequency_summary,
-                    me.zhanghai.android.files.update.UpdateChecker.autoCheckFrequencyLabel(ctx)
-                )
-            } else {
-                getString(R.string.settings_auto_check_updates_summary)
-            }
-        }
-
-        val checkPref = findPreference<Preference>(
-            getString(R.string.pref_key_check_for_update)
-        ) ?: return
-        val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(ctx)
-        val lastCheckMs = prefs.getLong(
-            me.zhanghai.android.files.update.UpdateChecker.PREF_LAST_CHECK_TIME,
-            0L
-        )
-        val channelLabel = getString(
-            if (me.zhanghai.android.files.update.UpdateChecker.isDebugBuild(ctx)) {
-                R.string.update_channel_debug
-            } else {
-                R.string.update_channel_release
-            }
-        )
-        val relative = me.zhanghai.android.files.update.UpdateChecker.formatRelativeLastCheck(ctx, lastCheckMs)
-        checkPref.summary = getString(
-            R.string.settings_check_update_dynamic_summary,
-            "v${me.zhanghai.android.files.BuildConfig.VERSION_NAME}",
-            channelLabel,
-            relative
-        )
-    }
 
     /** What each one does, or that it is turned off: also after closing its settings. */
     private fun refreshPluginSummaries() {
@@ -875,7 +814,7 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
         me.zhanghai.android.files.provider.root.SuperuserDetector.invalidateCache()
         findPreference<SuperuserStatusPreference>("key_superuser_status")?.refresh()
         findPreference<AppearancePerformanceHubPreference>("key_appearance_performance_hub")?.refreshState()
-        refreshUpdateCheckSummary()
+
         refreshDhizukuStatus()
         refreshPluginSummaries()
         findPreference<PathPreference>(getString(R.string.pref_key_file_list_default_directory))?.refresh()
