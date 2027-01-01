@@ -868,8 +868,8 @@ class FileListAdapter(
         holder.systemProtectedBadge?.apply {
             isVisible = systemProtected
             if (systemProtected) {
-                text = context.getString(R.string.om_system_file_badge)
-                contentDescription = context.getString(R.string.om_system_file_badge_description)
+                text = holder.itemView.context.getString(R.string.om_system_file_badge)
+                contentDescription = holder.itemView.context.getString(R.string.om_system_file_badge_description)
             }
         }
         if (payloads.isNotEmpty() && payloads.none { it === PAYLOAD_CONTENT_REFRESH }) {
