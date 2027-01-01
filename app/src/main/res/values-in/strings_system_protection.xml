@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_system_file_protected_title">File sistem terlindungi</string>
+    <string name="om_system_file_protected_message">File atau partisi sistem (%1$s) ini dilindungi. Penghapusan, penggantian, pemindahan, penggantian nama, dan perubahan diblokir agar Android tetap dapat menyala.</string>
+    <string name="om_system_file_badge">SIST.</string>
+    <string name="om_system_file_badge_description">File sistem Android terlindungi. Perubahan dan penghapusan diblokir.</string>
+    <string name="settings_liquid_glass_title">Kaca cair</string>
+    <string name="settings_liquid_glass_summary">Panel kaca buram dengan blur latar belakang nyata dan sorotan transparan.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_system_file_protected_title">Защищённый системный файл</string>
+    <string name="om_system_file_protected_message">Системный файл или раздел (%1$s) защищён. Удаление, замена, перемещение, переименование и изменение заблокированы, чтобы Android мог загрузиться.</string>
+    <string name="om_system_file_badge">СИСТ.</string>
+    <string name="om_system_file_badge_description">Защищённый системный файл Android. Изменение и удаление запрещены.</string>
+    <string name="settings_liquid_glass_title">Жидкое стекло</string>
+    <string name="settings_liquid_glass_summary">Матовые стеклянные панели с настоящим размытием фона и полупрозрачными бликами.</string>
+</resources>

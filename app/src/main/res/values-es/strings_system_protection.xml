@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_system_file_protected_title">Archivo del sistema protegido</string>
+    <string name="om_system_file_protected_message">El archivo o partición del sistema (%1$s) está protegido. Se bloquean su eliminación, reemplazo, traslado, cambio de nombre y modificación para evitar que Android deje de arrancar.</string>
+    <string name="om_system_file_badge">SIST.</string>
+    <string name="om_system_file_badge_description">Archivo del sistema Android protegido. No se permite modificarlo ni eliminarlo.</string>
+    <string name="settings_liquid_glass_title">Vidrio líquido</string>
+    <string name="settings_liquid_glass_summary">Paneles de vidrio esmerilado con desenfoque real del fondo y reflejos translúcidos.</string>
+</resources>

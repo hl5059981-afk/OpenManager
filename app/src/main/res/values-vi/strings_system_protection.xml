@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_system_file_protected_title">Tệp hệ thống được bảo vệ</string>
+    <string name="om_system_file_protected_message">Tệp hoặc phân vùng hệ thống (%1$s) được bảo vệ. Không thể xóa, thay thế, di chuyển, đổi tên hoặc chỉnh sửa để tránh khiến Android không khởi động được.</string>
+    <string name="om_system_file_badge">HỆ THỐNG</string>
+    <string name="om_system_file_badge_description">Tệp hệ thống Android được bảo vệ. Đã chặn chỉnh sửa và xóa.</string>
+    <string name="settings_liquid_glass_title">Kính lỏng</string>
+    <string name="settings_liquid_glass_summary">Bảng kính mờ với hiệu ứng làm mờ nền thực và ánh sáng trong mờ.</string>
+</resources>

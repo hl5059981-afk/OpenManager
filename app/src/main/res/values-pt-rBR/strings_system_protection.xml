@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_system_file_protected_title">Arquivo do sistema protegido</string>
+    <string name="om_system_file_protected_message">O arquivo ou partição do sistema (%1$s) está protegido. Exclusão, substituição, movimentação, renomeação e modificação foram bloqueadas para evitar falha na inicialização do Android.</string>
+    <string name="om_system_file_badge">SIST.</string>
+    <string name="om_system_file_badge_description">Arquivo de sistema Android protegido. Modificação e exclusão bloqueadas.</string>
+    <string name="settings_liquid_glass_title">Vidro líquido</string>
+    <string name="settings_liquid_glass_summary">Painéis de vidro fosco com desfoque real do fundo e reflexos translúcidos.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_system_file_protected_title">系统文件保护</string>
+    <string name="om_system_file_protected_message">“%1$s”属于受保护的系统文件或分区。为防止 Android 无法启动，已禁止删除、覆盖、移动、重命名和修改。</string>
+    <string name="om_system_file_badge">系统</string>
+    <string name="om_system_file_badge_description">受保护的 Android 系统文件，禁止修改和删除。</string>
+    <string name="settings_liquid_glass_title">液态玻璃</string>
+    <string name="settings_liquid_glass_summary">为界面面板启用真实背景模糊、半透明磨砂和玻璃高光效果。</string>
+</resources>

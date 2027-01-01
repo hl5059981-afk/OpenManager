@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="om_system_file_protected_title">Protected system file</string>
+    <string name="om_system_file_protected_message">This system file or partition (%1$s) is protected. Deleting, replacing, moving, renaming or modifying it is blocked to prevent Android from failing to start.</string>
+    <string name="om_system_file_badge">SYS</string>
+    <string name="om_system_file_badge_description">Protected Android system file. Modification and deletion are blocked.</string>
+    <string name="settings_liquid_glass_title">Liquid glass</string>
+    <string name="settings_liquid_glass_summary">Frosted glass panels with real background blur and translucent highlights.</string>
+</resources>
