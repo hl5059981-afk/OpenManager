@@ -43,11 +43,16 @@ object LiquidGlassEffect {
 
     fun apply(root: View, enabled: Boolean) {
         if (!enabled) {
-            sessions.remove(root)?.close()
+            clear(root)
             return
         }
         val session = sessions[root] ?: Session(root).also { sessions[root] = it }
         session.refreshSurfaces()
+    }
+
+    /** Restores surfaces and drops the view-tree listener when an activity is destroyed. */
+    fun clear(root: View) {
+        sessions.remove(root)?.close()
     }
 
     private data class OriginalState(

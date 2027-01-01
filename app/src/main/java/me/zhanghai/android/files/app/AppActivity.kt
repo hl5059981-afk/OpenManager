@@ -78,6 +78,7 @@ abstract class AppActivity : AppCompatActivity() {
 
 
     override fun onDestroy() {
+        LiquidGlassEffect.clear(window.decorView)
         me.zhanghai.android.files.terminal.remote.RemotePrompter.detach(this)
         super.onDestroy()
     }
