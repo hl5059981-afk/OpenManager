@@ -2842,10 +2842,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     override fun replaceFile(file: FileItem) {
-        if (DeadManProtectionManager.isDfrootProtectionActive(requireContext()) &&
-            DeadManProtectionManager.isProtectedFromModification(file.path)
-        ) {
-            DeadManProtectionManager.showDirtyFlagProtectionDialog(requireActivity())
+        if (DeadManProtectionManager.isProtectedFromModification(file.path)) {
+            DeadManProtectionManager.showSystemFileProtectionDialog(requireActivity(), file.path)
             return
         }
         pickFiles(fileItemSetOf(file))
@@ -2889,12 +2887,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     /** [alwaysAsk] shows the confirmation even if the user turned it off in the settings. */
     fun confirmDeleteFiles(files: FileItemSet, alwaysAsk: Boolean = false) {
-        if (DeadManProtectionManager.isDfrootProtectionActive(requireContext())) {
-            val protectedFile = files.firstOrNull { DeadManProtectionManager.isProtectedFromModification(it.path) }
-            if (protectedFile != null) {
-                DeadManProtectionManager.showDirtyFlagProtectionDialog(requireActivity())
-                return
-            }
+        val protectedFile = files.firstOrNull { DeadManProtectionManager.isProtectedFromModification(it.path) }
+        if (protectedFile != null) {
+            DeadManProtectionManager.showSystemFileProtectionDialog(requireActivity(), protectedFile.path)
+            return
         }
         proceedConfirmDeleteFiles(files, alwaysAsk)
     }
@@ -2912,6 +2908,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     override fun deleteFiles(files: FileItemSet, moveToRecycleBin: Boolean) {
+        val protectedFile = files.firstOrNull { DeadManProtectionManager.isProtectedFromModification(it.path) }
+        if (protectedFile != null) {
+            DeadManProtectionManager.showSystemFileProtectionDialog(requireActivity(), protectedFile.path)
+            return
+        }
         // Inside a ZIP, APK, JAR or AAR: the entries are removed from the archive (no recycle bin).
         val archivePaths = files.filterNot { it.isParentDirectoryItem }.map { it.path }
         if (archivePaths.isNotEmpty() && archivePaths.all { isEditableArchivePath(it) }) {
@@ -3187,17 +3188,18 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             showToast(R.string.om_partition_no_move)
             return
         }
-        if (DeadManProtectionManager.isDfrootProtectionActive(requireContext())) {
-            val criticalSource = if (!pasteState.copy) {
-                pasteState.files.firstOrNull { DeadManProtectionManager.isProtectedFromModification(it.path) }?.path
-            } else {
-                null
-            }
-            val targetIsCritical = DeadManProtectionManager.isProtectedFromModification(targetDirectory)
-            if (criticalSource != null || targetIsCritical) {
-                DeadManProtectionManager.showDirtyFlagProtectionDialog(requireActivity())
-                return
-            }
+        val protectedSource = if (!pasteState.copy) {
+            pasteState.files.firstOrNull { DeadManProtectionManager.isProtectedFromModification(it.path) }?.path
+        } else {
+            null
+        }
+        val protectedTarget = targetDirectory.takeIf {
+            DeadManProtectionManager.isProtectedFromModification(it)
+        }
+        val blockedPath = protectedSource ?: protectedTarget
+        if (blockedPath != null) {
+            DeadManProtectionManager.showSystemFileProtectionDialog(requireActivity(), blockedPath)
+            return
         }
         proceedPasteFiles(targetDirectory)
     }
@@ -4014,14 +4016,15 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             showToast(R.string.om_partition_no_rename)
             return
         }
-        if (DeadManProtectionManager.isDfrootProtectionActive(requireContext())) {
-            val renamed = file.path.resolveSibling(newName)
-            if (DeadManProtectionManager.isProtectedFromModification(file.path) ||
-                DeadManProtectionManager.isProtectedFromModification(renamed)
-            ) {
-                DeadManProtectionManager.showDirtyFlagProtectionDialog(requireActivity())
-                return
-            }
+        val renamed = file.path.resolveSibling(newName)
+        val protectedPath = when {
+            DeadManProtectionManager.isProtectedFromModification(file.path) -> file.path
+            DeadManProtectionManager.isProtectedFromModification(renamed) -> renamed
+            else -> null
+        }
+        if (protectedPath != null) {
+            DeadManProtectionManager.showSystemFileProtectionDialog(requireActivity(), protectedPath)
+            return
         }
         proceedRenameFile(file, newName)
     }

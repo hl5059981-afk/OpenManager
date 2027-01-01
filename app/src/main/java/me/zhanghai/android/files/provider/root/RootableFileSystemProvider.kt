@@ -7,6 +7,7 @@ package me.zhanghai.android.files.provider.root
 
 import java8.nio.channels.FileChannel
 import java8.nio.channels.SeekableByteChannel
+import java8.nio.file.AccessDeniedException
 import java8.nio.file.AccessMode
 import java8.nio.file.CopyOption
 import java8.nio.file.DirectoryStream
@@ -15,6 +16,7 @@ import java8.nio.file.FileSystem
 import java8.nio.file.LinkOption
 import java8.nio.file.OpenOption
 import java8.nio.file.Path
+import java8.nio.file.StandardOpenOption
 import java8.nio.file.attribute.BasicFileAttributes
 import java8.nio.file.attribute.FileAttribute
 import java8.nio.file.attribute.FileAttributeView
@@ -36,6 +38,26 @@ abstract class RootableFileSystemProvider(
 
     override fun getScheme(): String = localProvider.scheme
 
+    private fun checkSystemFileWrite(path: Path) {
+        if (DeadManProtectionManager.isProtectedFromModification(path)) {
+            throw AccessDeniedException(
+                path.toString(),
+                null,
+                "This Android system file or partition is protected from modification and deletion."
+            )
+        }
+    }
+
+    private fun Set<OpenOption>.changesFile(): Boolean =
+        any {
+            it == StandardOpenOption.WRITE ||
+                it == StandardOpenOption.APPEND ||
+                it == StandardOpenOption.CREATE ||
+                it == StandardOpenOption.CREATE_NEW ||
+                it == StandardOpenOption.TRUNCATE_EXISTING ||
+                it == StandardOpenOption.DELETE_ON_CLOSE
+        }
+
     @Throws(IOException::class)
     override fun newFileSystem(uri: URI, env: Map<String, *>): FileSystem =
         localProvider.newFileSystem(uri, env)
@@ -49,22 +71,30 @@ abstract class RootableFileSystemProvider(
         callRootable(path) { newInputStream(path, *options) }
 
     @Throws(IOException::class)
-    override fun newOutputStream(path: Path, vararg options: OpenOption): OutputStream =
-        callRootable(path) { newOutputStream(path, *options) }
+    override fun newOutputStream(path: Path, vararg options: OpenOption): OutputStream {
+        checkSystemFileWrite(path)
+        return callRootable(path) { newOutputStream(path, *options) }
+    }
 
     @Throws(IOException::class)
     override fun newFileChannel(
         path: Path,
         options: Set<OpenOption>,
         vararg attributes: FileAttribute<*>
-    ): FileChannel = callRootable(path) { newFileChannel(path, options, *attributes) }
+    ): FileChannel {
+        if (options.changesFile()) checkSystemFileWrite(path)
+        return callRootable(path) { newFileChannel(path, options, *attributes) }
+    }
 
     @Throws(IOException::class)
     override fun newByteChannel(
         path: Path,
         options: Set<OpenOption>,
         vararg attributes: FileAttribute<*>
-    ): SeekableByteChannel = callRootable(path) { newByteChannel(path, options, *attributes) }
+    ): SeekableByteChannel {
+        if (options.changesFile()) checkSystemFileWrite(path)
+        return callRootable(path) { newByteChannel(path, options, *attributes) }
+    }
 
     @Throws(IOException::class)
     override fun newDirectoryStream(
@@ -74,21 +104,25 @@ abstract class RootableFileSystemProvider(
 
     @Throws(IOException::class)
     override fun createDirectory(directory: Path, vararg attributes: FileAttribute<*>) {
+        checkSystemFileWrite(directory)
         callRootable(directory) { createDirectory(directory, *attributes) }
     }
 
     @Throws(IOException::class)
     override fun createSymbolicLink(link: Path, target: Path, vararg attributes: FileAttribute<*>) {
+        checkSystemFileWrite(link)
         callRootable(link, target) { createSymbolicLink(link, target, *attributes) }
     }
 
     @Throws(IOException::class)
     override fun createLink(link: Path, existing: Path) {
-        callRootable(link, existing) {createLink(link, existing) }
+        checkSystemFileWrite(link)
+        callRootable(link, existing) { createLink(link, existing) }
     }
 
     @Throws(IOException::class)
     override fun delete(path: Path) {
+        checkSystemFileWrite(path)
         callRootable(path) { delete(path) }
     }
 
@@ -97,11 +131,14 @@ abstract class RootableFileSystemProvider(
 
     @Throws(IOException::class)
     override fun copy(source: Path, target: Path, vararg options: CopyOption) {
+        checkSystemFileWrite(target)
         callRootable(source, target) { copy(source, target, *options) }
     }
 
     @Throws(IOException::class)
     override fun move(source: Path, target: Path, vararg options: CopyOption) {
+        checkSystemFileWrite(source)
+        checkSystemFileWrite(target)
         callRootable(source, target) { move(source, target, *options) }
     }
 
@@ -148,6 +185,7 @@ abstract class RootableFileSystemProvider(
         value: Any,
         vararg options: LinkOption
     ) {
+        checkSystemFileWrite(path)
         callRootable(path, true) { setAttribute(path, attribute, value, *options) }
     }
 

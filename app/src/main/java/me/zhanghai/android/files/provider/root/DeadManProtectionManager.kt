@@ -594,6 +594,16 @@ object DeadManProtectionManager {
         dialog.show()
     }
 
+    /** A non-bypassable warning for files that belong to Android itself. */
+    fun showSystemFileProtectionDialog(activity: Activity, path: Path) {
+        MaterialAlertDialogBuilder(activity)
+            .setIcon(R.drawable.ic_root_dfroot)
+            .setTitle(R.string.om_system_file_protected_title)
+            .setMessage(activity.getString(R.string.om_system_file_protected_message, path.toString()))
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
+    }
+
     /**
      * Legacy compatibility wrapper.
      */

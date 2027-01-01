@@ -62,6 +62,24 @@
 
         <!-- Gallery view: resolution of photos and videos (4K, 2K, 1080p...), small and out of the way. -->
         <TextView
+            android:id="@+id/systemProtectedBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_system_file_badge"
+            android:duplicateParentState="true"
+            android:paddingStart="5dp"
+            android:paddingTop="1dp"
+            android:paddingEnd="5dp"
+            android:paddingBottom="1dp"
+            android:text="@string/om_system_file_badge"
+            android:textColor="#FFFFFF"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/resolutionBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

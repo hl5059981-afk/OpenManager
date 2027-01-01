@@ -37,6 +37,7 @@ import me.zhanghai.android.files.file.isApk
 import me.zhanghai.android.files.file.isImage
 import me.zhanghai.android.files.file.isVideo
 import me.zhanghai.android.files.provider.archive.isArchivePath
+import me.zhanghai.android.files.provider.root.DeadManProtectionManager
 import me.zhanghai.android.files.provider.common.PosixFileAttributes
 import me.zhanghai.android.files.provider.common.isEncrypted
 import me.zhanghai.android.files.provider.common.toModeString
@@ -118,6 +119,13 @@ class FileListAdapter(
     private val descriptionCache = LruCache<FileItem, String>(
         PerformanceModeManager.currentBudget.fileListDescriptionCacheSize
     )
+    private val protectedSystemPathCache = LruCache<String, Boolean>(512)
+
+    private fun isProtectedSystemPath(path: Path): Boolean {
+        val key = path.toString()
+        return protectedSystemPathCache.get(key) ?: DeadManProtectionManager
+            .isProtectedFromModification(path).also { protectedSystemPathCache.put(key, it) }
+    }
 
     /** Folders pinned to the top: their description starts with a pin. */
     var pinnedPaths: Set<String> = emptySet()
@@ -793,6 +801,7 @@ class FileListAdapter(
         if (isParent) {
             holder.isParentItem = true
             holder.boundFile = null
+            holder.systemProtectedBadge?.isVisible = false
             cancelFolderStats(holder)
             if (!holder.itemLayout.isEnabled) {
                 holder.itemLayout.isEnabled = true
@@ -855,6 +864,14 @@ class FileListAdapter(
         }
         holder.isParentItem = false
         holder.boundFile = file
+        val systemProtected = isProtectedSystemPath(file.path)
+        holder.systemProtectedBadge?.apply {
+            isVisible = systemProtected
+            if (systemProtected) {
+                text = context.getString(R.string.om_system_file_badge)
+                contentDescription = context.getString(R.string.om_system_file_badge_description)
+            }
+        }
         if (payloads.isNotEmpty() && payloads.none { it === PAYLOAD_CONTENT_REFRESH }) {
             return
         }
@@ -1484,7 +1501,8 @@ class FileListAdapter(
         val nameText: TextView,
         val descriptionText: TextView?,
         val menuButton: ImageButton,
-        val sizeText: TextView? = null
+        val sizeText: TextView? = null,
+        val systemProtectedBadge: TextView? = null
     ) : RecyclerView.ViewHolder(root) {
         constructor(binding: FileItemListBinding) : this(
             binding.root,
@@ -1500,7 +1518,8 @@ class FileListAdapter(
             binding.nameText,
             binding.descriptionText,
             binding.menuButton,
-            binding.sizeText
+            binding.sizeText,
+            binding.systemProtectedBadge
         )
 
         constructor(binding: FileItemGridBinding) : this(
@@ -1516,7 +1535,8 @@ class FileListAdapter(
             binding.badgeImage,
             binding.nameText,
             null,
-            binding.menuButton
+            binding.menuButton,
+            systemProtectedBadge = binding.systemProtectedBadge
         )
 
         var popupMenu: PopupMenu? = null
