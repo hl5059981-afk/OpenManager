@@ -33,16 +33,11 @@ class AboutFragment : Fragment() {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
-        // This fork removes upstream author contact, channel and donation surfaces.
-        binding.telegramLayout.visibility = View.GONE
-        binding.cardAuthor.visibility = View.GONE
-        binding.cardDonate.visibility = View.GONE
-
         val activity = requireActivity() as AppCompatActivity
         activity.setSupportActionBar(binding.toolbar)
         activity.supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 
-        // Hide upstream promotion, author contact, and donation sections in this fork.
+        // This fork hides upstream promotion, author contact, donation, and social-channel surfaces.
         binding.telegramLayout.visibility = View.GONE
         binding.cardAuthor.visibility = View.GONE
         binding.cardDonate.visibility = View.GONE
