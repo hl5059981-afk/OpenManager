@@ -7,24 +7,20 @@
 <p align="center"><i>Alternativa libre a MT Manager: código abierto, sin anuncios y sin funciones de pago</i></p>
 
 <p align="center">
-  <a href="https://github.com/uamo11/OpenManager/releases/latest"><img src="https://img.shields.io/github/v/release/uamo11/OpenManager?color=green&label=versi%C3%B3n" alt="Última versión" /></a>
-  <a href="https://github.com/uamo11/OpenManager/actions/workflows/android.yml"><img src="https://github.com/uamo11/OpenManager/actions/workflows/android.yml/badge.svg" alt="Estado del CI" /></a>
+  <a href="https://github.com/hl5059981-afk/OpenManager/releases/latest"><img src="https://img.shields.io/github/v/release/uamo11/OpenManager?color=green&label=versi%C3%B3n" alt="Última versión" /></a>
+  <a href="https://github.com/hl5059981-afk/OpenManager/actions/workflows/android.yml"><img src="https://github.com/hl5059981-afk/OpenManager/actions/workflows/android.yml/badge.svg" alt="Estado del CI" /></a>
   <img src="https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-brightgreen.svg?logo=android" alt="Android 6.0 o posterior" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-GPLv3-blue.svg" alt="Licencia GPLv3" /></a>
-  <a href="https://t.me/yOpenManager"><img src="https://img.shields.io/badge/Telegram-Canal-26A5E4.svg?logo=telegram&logoColor=white" alt="Canal de Telegram" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/uamo11/OpenManager/releases/latest"><b>⬇️ Descargar</b></a> ·
-  <a href="https://uamo11.github.io/OpenManager/"><b>🌐 Sitio web</b></a> ·
-  <a href="https://github.com/uamo11/OpenManager-Plugins"><b>🧩 Plugins</b></a> ·
+  <a href="https://github.com/hl5059981-afk/OpenManager/releases/latest"><b>⬇️ Descargar</b></a> ·
+  <a href="https://github.com/hl5059981-afk/OpenManager-Plugins"><b>🧩 Plugins</b></a> ·
   <a href="RELEASE_NOTES.md"><b>📝 Novedades</b></a><br>
   <a href="README_en.md">English</a> · <b>Español</b> · <a href="README_zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <a href="https://uamo11.github.io/OpenManager/video/OpenManager-promo-es-16x9.mp4"><img src="art/promo-video-es.jpg" width="720" alt="Vídeo de presentación de OpenManager" /></a><br>
-  ▶️ <a href="https://uamo11.github.io/OpenManager/video/OpenManager-promo-es-16x9.mp4"><b>Ver el vídeo</b></a> (1:20) · <a href="https://uamo11.github.io/OpenManager/video/OpenManager-promo-es-9x16.mp4">Vertical</a> (0:44)
 </p>
 
 ## Contenido
@@ -64,19 +60,18 @@
   </tr>
 </table>
 
-Hay más en el [sitio web](https://uamo11.github.io/OpenManager/).
 
 ## Instalar
 
 **Necesitas** Android 6.0 o posterior. No hace falta root.
 
-1. Descarga `OpenManager-vX.X.X-release.apk` de la [última versión](https://github.com/uamo11/OpenManager/releases/latest). El APK `debug` es solo para desarrollo.
+1. Descarga `OpenManager-vX.X.X-release.apk` de la [última versión](https://github.com/hl5059981-afk/OpenManager/releases/latest). El APK `debug` es solo para desarrollo.
 2. Ábrelo y permite la instalación si Android lo pide.
 3. Al abrir la app, concede el acceso a los archivos.
 
 **Actualizar:** en **Ajustes → Buscar actualizaciones**, o con Obtainium:
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/uamo11/OpenManager"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="54" alt="Consíguelo en Obtainium" /></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hl5059981-afk/OpenManager"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="54" alt="Consíguelo en Obtainium" /></a>
 
 **Comprobar la descarga** (opcional): cada versión incluye `SHA256SUMS.txt`.
 
@@ -204,9 +199,9 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 Los que traen un programa funcionan **sin root y sin Termux**, en teléfonos de 64 bits.
 
-**El sello de verificado** marca lo que publica [nuestro repositorio](https://github.com/uamo11/OpenManager-Plugins). En la pestaña **Repos** puedes añadir los de otras personas: instala solo los de quien confíes.
+**El sello de verificado** marca lo que publica [nuestro repositorio](https://github.com/hl5059981-afk/OpenManager-Plugins). En la pestaña **Repos** puedes añadir los de otras personas: instala solo los de quien confíes.
 
-¿Quieres crear uno? El formato está en [OpenManager-Plugins](https://github.com/uamo11/OpenManager-Plugins).
+¿Quieres crear uno? El formato está en [OpenManager-Plugins](https://github.com/hl5059981-afk/OpenManager-Plugins).
 
 ## Root y Shizuku: qué necesita cada cosa
 
@@ -247,7 +242,7 @@ Funciona con Magisk, KernelSU, KernelSU Next y APatch. [Shizuku](https://shizuku
 - [Rust](https://rustup.rs) con `cargo` y `rustup`: el motor nativo se compila junto con la app.
 
 ```bash
-git clone https://github.com/uamo11/OpenManager.git
+git clone https://github.com/hl5059981-afk/OpenManager.git
 cd OpenManager
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest    # pruebas unitarias
@@ -273,7 +268,6 @@ Para firmar con tu clave, copia `signing.properties.example` como `signing.prope
 | `native/om-kernel` | Lo que hace una app, visto desde el kernel (eBPF y Rust) |
 | `native/om-box`, `om-py`, `om-proot` | Herramientas de la terminal, Python y Linux sin root |
 | `tools` | Pruebas de principio a fin en el emulador |
-| `web` | El [sitio web](https://uamo11.github.io/OpenManager/) |
 
 </details>
 
@@ -281,10 +275,9 @@ Cada cambio se prueba en GitHub Actions: pruebas unitarias y uso real de la app 
 
 ## Contribuir
 
-- 🐛 **¿Algo falla?** [Abre un reporte](https://github.com/uamo11/OpenManager/issues/new/choose) con los pasos, la versión y el registro.
-- 💡 **¿Tienes una idea?** Mira antes las [peticiones más votadas](https://github.com/uamo11/OpenManager/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement+sort%3Areactions-%2B1-desc) y vota con 👍: las más votadas van primero.
+- 🐛 **¿Algo falla?** [Abre un reporte](https://github.com/hl5059981-afk/OpenManager/issues/new/choose) con los pasos, la versión y el registro.
+- 💡 **¿Tienes una idea?** Mira antes las [peticiones más votadas](https://github.com/hl5059981-afk/OpenManager/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement+sort%3Areactions-%2B1-desc) y vota con 👍: las más votadas van primero.
 - 🔧 **¿Código?** Haz un fork, crea una rama y abre un pull request. Los textos nuevos de la app van en los 7 idiomas: una prueba lo comprueba.
-- 💬 **¿Dudas?** Escribe en [Telegram](https://t.me/yOpenManager).
 
 ## Licencia
 

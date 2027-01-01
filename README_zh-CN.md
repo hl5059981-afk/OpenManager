@@ -7,24 +7,20 @@
 <p align="center"><i>MT 管理器的自由替代品：开源、无广告、没有付费功能</i></p>
 
 <p align="center">
-  <a href="https://github.com/uamo11/OpenManager/releases/latest"><img src="https://img.shields.io/github/v/release/uamo11/OpenManager?color=green&label=%E7%89%88%E6%9C%AC" alt="最新版本" /></a>
-  <a href="https://github.com/uamo11/OpenManager/actions/workflows/android.yml"><img src="https://github.com/uamo11/OpenManager/actions/workflows/android.yml/badge.svg" alt="CI 状态" /></a>
+  <a href="https://github.com/hl5059981-afk/OpenManager/releases/latest"><img src="https://img.shields.io/github/v/release/uamo11/OpenManager?color=green&label=%E7%89%88%E6%9C%AC" alt="最新版本" /></a>
+  <a href="https://github.com/hl5059981-afk/OpenManager/actions/workflows/android.yml"><img src="https://github.com/hl5059981-afk/OpenManager/actions/workflows/android.yml/badge.svg" alt="CI 状态" /></a>
   <img src="https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-brightgreen.svg?logo=android" alt="Android 6.0 或更高版本" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-GPLv3-blue.svg" alt="GPLv3 许可证" /></a>
-  <a href="https://t.me/yOpenManager"><img src="https://img.shields.io/badge/Telegram-频道-26A5E4.svg?logo=telegram&logoColor=white" alt="Telegram 频道" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/uamo11/OpenManager/releases/latest"><b>⬇️ 下载</b></a> ·
-  <a href="https://uamo11.github.io/OpenManager/"><b>🌐 官方网站</b></a> ·
-  <a href="https://github.com/uamo11/OpenManager-Plugins"><b>🧩 插件</b></a> ·
+  <a href="https://github.com/hl5059981-afk/OpenManager/releases/latest"><b>⬇️ 下载</b></a> ·
+  <a href="https://github.com/hl5059981-afk/OpenManager-Plugins"><b>🧩 插件</b></a> ·
   <a href="RELEASE_NOTES.md"><b>📝 更新日志（西班牙语）</b></a><br>
   <a href="README_en.md">English</a> · <a href="README.md">Español</a> · <b>简体中文</b>
 </p>
 
 <p align="center">
-  <a href="https://uamo11.github.io/OpenManager/video/OpenManager-promo-en-16x9.mp4"><img src="art/promo-video-en.jpg" width="720" alt="OpenManager 介绍视频" /></a><br>
-  ▶️ <a href="https://uamo11.github.io/OpenManager/video/OpenManager-promo-en-16x9.mp4"><b>观看视频</b></a>（英语）
 </p>
 
 ## 目录
@@ -58,19 +54,18 @@
   </tr>
 </table>
 
-更多截图请见[官方网站](https://uamo11.github.io/OpenManager/)。
 
 ## 安装
 
 **需要** Android 6.0 或更高版本，无需 Root。
 
-1. 从[最新版本](https://github.com/uamo11/OpenManager/releases/latest)下载 `OpenManager-vX.X.X-release.apk`。`debug` APK 仅供开发使用。
+1. 从[最新版本](https://github.com/hl5059981-afk/OpenManager/releases/latest)下载 `OpenManager-vX.X.X-release.apk`。`debug` APK 仅供开发使用。
 2. 打开它；如果 Android 询问，请允许安装。
 3. 打开应用后，授予文件访问权限。
 
 **更新：**在**设置 → 检查更新**中进行，或使用 Obtainium：
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/uamo11/OpenManager"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="54" alt="通过 Obtainium 获取" /></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hl5059981-afk/OpenManager"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="54" alt="通过 Obtainium 获取" /></a>
 
 **校验下载文件**（可选）：每个版本都附带 `SHA256SUMS.txt`。
 
@@ -198,9 +193,9 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 附带程序的插件**无需 Root，也无需 Termux**，适用于 64 位手机。
 
-**已验证标志**表示内容由[我们的仓库](https://github.com/uamo11/OpenManager-Plugins)发布。你可以在**仓库**标签页添加他人的仓库：请只安装你信任的来源。
+**已验证标志**表示内容由[我们的仓库](https://github.com/hl5059981-afk/OpenManager-Plugins)发布。你可以在**仓库**标签页添加他人的仓库：请只安装你信任的来源。
 
-想自己制作插件？格式说明见 [OpenManager-Plugins](https://github.com/uamo11/OpenManager-Plugins)。
+想自己制作插件？格式说明见 [OpenManager-Plugins](https://github.com/hl5059981-afk/OpenManager-Plugins)。
 
 ## Root 与 Shizuku：各功能的要求
 
@@ -241,7 +236,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 - 带 `cargo` 和 `rustup` 的 [Rust](https://rustup.rs)：原生引擎会与应用一起编译。
 
 ```bash
-git clone https://github.com/uamo11/OpenManager.git
+git clone https://github.com/hl5059981-afk/OpenManager.git
 cd OpenManager
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest    # 单元测试
@@ -267,7 +262,6 @@ cd OpenManager
 | `native/om-kernel` | 在内核中观察应用的行为（eBPF 与 Rust） |
 | `native/om-box`、`om-py`、`om-proot` | 终端工具、Python 和免 Root 的 Linux |
 | `tools` | 模拟器上的端到端测试 |
-| `web` | [官方网站](https://uamo11.github.io/OpenManager/) |
 
 </details>
 
@@ -275,10 +269,9 @@ cd OpenManager
 
 ## 参与贡献
 
-- 🐛 **遇到问题？** [提交报告](https://github.com/uamo11/OpenManager/issues/new/choose)，并附上步骤、版本和日志。
-- 💡 **有想法？** 请先查看[得票最多的请求](https://github.com/uamo11/OpenManager/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement+sort%3Areactions-%2B1-desc)并用 👍 投票：得票最多的优先实现。
+- 🐛 **遇到问题？** [提交报告](https://github.com/hl5059981-afk/OpenManager/issues/new/choose)，并附上步骤、版本和日志。
+- 💡 **有想法？** 请先查看[得票最多的请求](https://github.com/hl5059981-afk/OpenManager/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement+sort%3Areactions-%2B1-desc)并用 👍 投票：得票最多的优先实现。
 - 🔧 **想写代码？** Fork 仓库、创建分支并提交 Pull Request。应用的新文本需提供全部 7 种语言，有测试会检查。
-- 💬 **有疑问？** 欢迎在 [Telegram](https://t.me/yOpenManager) 联系我们。
 
 ## 许可证
 

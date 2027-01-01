@@ -7,24 +7,20 @@
 <p align="center"><i>A free alternative to MT Manager: open source, no ads and no paid features</i></p>
 
 <p align="center">
-  <a href="https://github.com/uamo11/OpenManager/releases/latest"><img src="https://img.shields.io/github/v/release/uamo11/OpenManager?color=green&label=version" alt="Latest version" /></a>
-  <a href="https://github.com/uamo11/OpenManager/actions/workflows/android.yml"><img src="https://github.com/uamo11/OpenManager/actions/workflows/android.yml/badge.svg" alt="CI status" /></a>
+  <a href="https://github.com/hl5059981-afk/OpenManager/releases/latest"><img src="https://img.shields.io/github/v/release/uamo11/OpenManager?color=green&label=version" alt="Latest version" /></a>
+  <a href="https://github.com/hl5059981-afk/OpenManager/actions/workflows/android.yml"><img src="https://github.com/hl5059981-afk/OpenManager/actions/workflows/android.yml/badge.svg" alt="CI status" /></a>
   <img src="https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-brightgreen.svg?logo=android" alt="Android 6.0 or later" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue.svg" alt="GPLv3 license" /></a>
-  <a href="https://t.me/yOpenManager"><img src="https://img.shields.io/badge/Telegram-Channel-26A5E4.svg?logo=telegram&logoColor=white" alt="Telegram channel" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/uamo11/OpenManager/releases/latest"><b>⬇️ Download</b></a> ·
-  <a href="https://uamo11.github.io/OpenManager/"><b>🌐 Website</b></a> ·
-  <a href="https://github.com/uamo11/OpenManager-Plugins"><b>🧩 Plugins</b></a> ·
+  <a href="https://github.com/hl5059981-afk/OpenManager/releases/latest"><b>⬇️ Download</b></a> ·
+  <a href="https://github.com/hl5059981-afk/OpenManager-Plugins"><b>🧩 Plugins</b></a> ·
   <a href="RELEASE_NOTES.md"><b>📝 Release notes (Spanish)</b></a><br>
   <b>English</b> · <a href="README.md">Español</a> · <a href="README_zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <a href="https://uamo11.github.io/OpenManager/video/OpenManager-promo-en-16x9.mp4"><img src="art/promo-video-en.jpg" width="720" alt="OpenManager presentation video" /></a><br>
-  ▶️ <a href="https://uamo11.github.io/OpenManager/video/OpenManager-promo-en-16x9.mp4"><b>Watch the video</b></a>
 </p>
 
 ## Contents
@@ -38,7 +34,7 @@
 - [Supported formats](#supported-formats)
 - [Privacy](#privacy)
 - [Build](#build)
-- [Contribute](#contribute)
+
 - [License](#license)
 
 ## Screenshots
@@ -58,19 +54,18 @@
   </tr>
 </table>
 
-There are more on the [website](https://uamo11.github.io/OpenManager/).
 
 ## Install
 
 **You need** Android 6.0 or later. Root is not required.
 
-1. Download `OpenManager-vX.X.X-release.apk` from the [latest version](https://github.com/uamo11/OpenManager/releases/latest). The `debug` APK is only for development.
+1. Download `OpenManager-vX.X.X-release.apk` from the [latest version](https://github.com/hl5059981-afk/OpenManager/releases/latest). The `debug` APK is only for development.
 2. Open it and allow the installation if Android asks.
 3. When the app opens, grant access to your files.
 
 **Update:** in **Settings → Check for updates**, or with Obtainium:
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/uamo11/OpenManager"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="54" alt="Get it on Obtainium" /></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/hl5059981-afk/OpenManager"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="54" alt="Get it on Obtainium" /></a>
 
 **Check the download** (optional): every version includes `SHA256SUMS.txt`.
 
@@ -198,9 +193,9 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 The ones that bring a program work **without root and without Termux**, on 64-bit phones.
 
-**The verified badge** marks what [our repository](https://github.com/uamo11/OpenManager-Plugins) publishes. In the **Repos** tab you can add other people's: install only from those you trust.
+**The verified badge** marks what [our repository](https://github.com/hl5059981-afk/OpenManager-Plugins) publishes. In the **Repos** tab you can add other people's: install only from those you trust.
 
-Want to make one? The format is in [OpenManager-Plugins](https://github.com/uamo11/OpenManager-Plugins).
+Want to make one? The format is in [OpenManager-Plugins](https://github.com/hl5059981-afk/OpenManager-Plugins).
 
 ## Root and Shizuku: what needs what
 
@@ -241,7 +236,7 @@ It works with Magisk, KernelSU, KernelSU Next and APatch. [Shizuku](https://shiz
 - [Rust](https://rustup.rs) with `cargo` and `rustup`: the native engine is built together with the app.
 
 ```bash
-git clone https://github.com/uamo11/OpenManager.git
+git clone https://github.com/hl5059981-afk/OpenManager.git
 cd OpenManager
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest    # unit tests
@@ -267,23 +262,7 @@ To sign with your own key, copy `signing.properties.example` to `signing.propert
 | `native/om-kernel` | What an app does, seen from the kernel (eBPF and Rust) |
 | `native/om-box`, `om-py`, `om-proot` | Terminal tools, Python, and Linux without root |
 | `tools` | End-to-end tests on the emulator |
-| `web` | The [website](https://uamo11.github.io/OpenManager/) |
 
 </details>
 
 Every change is tested on GitHub Actions: unit tests and real use of the app on an Android emulator, with screenshots.
-
-## Contribute
-
-- 🐛 **Something fails?** [Open a report](https://github.com/uamo11/OpenManager/issues/new/choose) with the steps, the version and the log.
-- 💡 **Have an idea?** Look first at the [most voted requests](https://github.com/uamo11/OpenManager/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement+sort%3Areactions-%2B1-desc) and vote with 👍: the most voted ones come first.
-- 🔧 **Code?** Fork the repository, create a branch and open a pull request. New texts of the app go in all 7 languages: a test checks it.
-- 💬 **Questions?** Write on [Telegram](https://t.me/yOpenManager).
-
-## License
-
-OpenManager is free software under the [GNU GPL v3](LICENSE) or later.
-
-```text
-Copyright (C) 2018-2026 Hai Zhang, uamo11 and contributors
-```
