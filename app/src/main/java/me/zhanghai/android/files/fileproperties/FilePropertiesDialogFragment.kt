@@ -582,7 +582,7 @@ class FilePropertiesDialogFragment : AppCompatDialogFragment() {
         val dialog = MaterialAlertDialogBuilder(context, theme)
             .setView(view)
             .create()
-        val windowBgColor = if (palette.isDark && !palette.isAmoled) {
+        val windowBgColor = if (palette.isPlainDark) {
             Color.parseColor("#303030")
         } else {
             palette.dialogBg

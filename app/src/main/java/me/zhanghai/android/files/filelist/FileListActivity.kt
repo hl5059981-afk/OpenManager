@@ -84,8 +84,14 @@ import me.zhanghai.android.files.ftpserver.FtpServerActivity
 import me.zhanghai.android.files.ftpserver.FtpServerService
 import me.zhanghai.android.files.settings.CustomBackground
 import me.zhanghai.android.files.settings.PerformanceModeManager
+import me.zhanghai.android.files.navigation.DrawerItems
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.settings.SettingsActivity
+import me.zhanghai.android.files.terminal.remote.ConnectionsActivity
+import me.zhanghai.android.files.terminal.remote.RemoteFilesOpener
+import me.zhanghai.android.files.terminal.remote.RemoteProfile
+import me.zhanghai.android.files.terminal.remote.RemoteProfileEditActivity
+import me.zhanghai.android.files.terminal.remote.RemoteProfileStore
 import me.zhanghai.android.files.theme.custom.OpenManagerPalette
 import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
@@ -112,6 +118,7 @@ import me.zhanghai.android.files.util.extraPath
 import me.zhanghai.android.files.util.putArgs
 import me.zhanghai.android.files.util.setOnEditorConfirmActionListener
 import me.zhanghai.android.files.util.showToast
+import me.zhanghai.android.files.util.startActivitySafe
 import me.zhanghai.android.files.util.valueCompat
 import me.zhanghai.android.files.viewer.audio.MusicBar
 import me.zhanghai.android.files.viewer.text.TextEditorActivity
@@ -501,6 +508,9 @@ open class FileListActivity : AppActivity() {
     override fun onStart() {
         super.onStart()
         me.zhanghai.android.files.extensions.OmThemeManager.addThemeChangeListener(themeChangeListener)
+        // Every time the app is opened, also when Android kept it in memory, and in Ultra RAM mode
+        // too: the check is one small request after the first frame.
+        me.zhanghai.android.files.update.UpdateChecker.checkOnForeground(this)
     }
 
     override fun onStop() {
@@ -551,6 +561,7 @@ open class FileListActivity : AppActivity() {
         refreshRootStatusOnResume()
         updateDrawerStats()
         updateDrawerPluginTools()
+        if (RemoteProfileStore.quickAccess(this) != shownQuickAccess) refreshCustomStoragesList()
         handleDemoIntent(intent)
         handleApktoolIntent(intent)
     }
@@ -583,6 +594,7 @@ open class FileListActivity : AppActivity() {
             if (status.isRootGranted && !wasGranted) {
                 withContext(Dispatchers.Main) {
                     updateDrawerStats()
+                    updateMainToolbarNavigationIcon()
                     val path = activeFragment.currentPath.toString()
                     if (path == "/" || path.startsWith("/data") || path.startsWith("/system")) {
                         activeFragment.reload()
@@ -1421,6 +1433,11 @@ open class FileListActivity : AppActivity() {
                             activeFragment.showCreateArchiveDialog(fileItemSetOf(it))
                         }
                     }
+                    // E2E (tools/archive-android-data-e2e.sh): into the archive that is open.
+                    "archive_add_here" -> activeFragment.copyIntoArchiveIfPossible(
+                        listOf(java8.nio.file.Paths.get(demoFile ?: return@postDelayed)),
+                        activeFragment.currentPath
+                    )
                     // E2E (tools/create-dialogs-e2e.sh)
                     "create_folder" -> activeFragment.showCreateDirectoryDialog()
                     "create_file" -> activeFragment.showCreateFileDialog()
@@ -1934,6 +1951,7 @@ open class FileListActivity : AppActivity() {
         updateRecycleBinVisibility()
         Settings.MOVE_TO_RECYCLE_BIN_ON_DELETE.observe(this) { updateRecycleBinVisibility() }
         Settings.ENABLE_RECYCLE_BIN.observe(this) { updateRecycleBinVisibility() }
+        Settings.DRAWER_HIDDEN_ITEMS.observe(this) { updateRecycleBinVisibility() }
 
         drawerItemRecycleBin?.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
@@ -2255,9 +2273,60 @@ open class FileListActivity : AppActivity() {
             layoutCustomStorages.addView(itemView)
         }
         if (Settings.SHOW_DUAL_APP_STORAGE.valueCompat) addDualAppStorages(addedPaths)
+        addQuickAccessServers()
         refreshDrawerBookmarks()
         applyDrawerPalette(OpenManagerPalette.from(this))
         logDrawerFit()
+    }
+
+    /** The SSH profiles in the side menu now, to redo them only on a change. */
+    private var shownQuickAccess: List<RemoteProfile> = emptyList()
+
+    private val quickAccessOpener = RemoteFilesOpener(this) { openInActivePanel(it) }
+
+    /**
+     * SSH profiles with "Quick access" (#61): a tap opens their files in the active panel, with the
+     * connection of their terminal if it is open. Showing them connects to nothing.
+     */
+    private fun addQuickAccessServers() {
+        val profiles = RemoteProfileStore.quickAccess(this)
+        shownQuickAccess = profiles
+        for (profile in profiles) {
+            val itemView = layoutInflater.inflate(R.layout.drawer_custom_storage_item, layoutCustomStorages, false)
+            applyAddedRowIcon(itemView, R.drawable.computer_icon_white_24dp)
+            itemView.findViewById<TextView>(R.id.tvStorageTitle).text = profile.displayName
+            itemView.findViewById<ProgressBar>(R.id.progressCustomStorage)?.isVisible = false
+            itemView.findViewById<TextView>(R.id.tvStorageSubtitle).text = profile.endpoint
+            itemView.setOnClickListener {
+                drawerLayout.closeDrawer(GravityCompat.START)
+                RemoteProfileStore.get(this, profile.id)?.let { quickAccessOpener.open(it) }
+            }
+            itemView.setOnLongClickListener { anchor ->
+                showQuickAccessMenu(anchor, profile.id)
+                true
+            }
+            layoutCustomStorages.addView(itemView)
+        }
+    }
+
+    private fun showQuickAccessMenu(anchor: View, profileId: String) {
+        val popup = androidx.appcompat.widget.PopupMenu(this, anchor)
+        popup.menu.add(0, 1, 1, R.string.om_remote_open_ssh_terminal)
+        popup.menu.add(0, 2, 2, R.string.om_remote_profile_edit)
+        popup.menu.add(0, 3, 3, R.string.om_quick_access_remove)
+        popup.setOnMenuItemClickListener { item ->
+            val profile = RemoteProfileStore.get(this, profileId)
+            when (item.itemId) {
+                1 -> profile?.let { ConnectionsActivity.connect(this, it) }
+                2 -> startActivitySafe(RemoteProfileEditActivity.createIntent(this, profileId))
+                3 -> {
+                    RemoteProfileStore.setQuickAccess(this, profileId, false)
+                    refreshCustomStoragesList()
+                }
+            }
+            true
+        }
+        popup.show()
     }
 
     private fun addDualAppStorages(addedPaths: Set<String>) {
@@ -2307,11 +2376,15 @@ open class FileListActivity : AppActivity() {
     }
 
     /**
-     * Every tool has its row in the side bar (owner, 3.5.4: no "More tools" behind a tap); the
-     * recycle bin's only while it is turned on.
+     * Every entry has its row in the side bar (owner, 3.5.4: no "More tools" behind a tap) unless
+     * the user hid it (#57); the recycle bin's only while it is turned on.
      */
     private fun applyDrawerToolVisibility() {
-        findViewById<View>(R.id.drawerItemRecycleBin)?.isVisible = Settings.isRecycleBinActive
+        val hidden = Settings.DRAWER_HIDDEN_ITEMS.valueCompat
+        for (item in DrawerItems.entries) {
+            findViewById<View>(item.viewId)?.isVisible = item.key !in hidden &&
+                (item != DrawerItems.RECYCLE_BIN || Settings.isRecycleBinActive)
+        }
     }
 
     /**
@@ -2344,6 +2417,12 @@ open class FileListActivity : AppActivity() {
                 val open = !content.isVisible
                 prefs.edit().putBoolean(key, !open).apply()
                 show(open)
+            }
+            if (headerId == R.id.tvDrawerLocalHeader || headerId == R.id.tvDrawerToolsHeader) {
+                header.setOnLongClickListener {
+                    DrawerItems.showDialog(this)
+                    true
+                }
             }
         }
     }
@@ -3631,6 +3710,7 @@ open class FileListActivity : AppActivity() {
         Settings.NIGHT_MODE.observe(this) { applyVisualTheme() }
         Settings.BLACK_NIGHT_MODE.observe(this) { applyVisualTheme() }
         Settings.THEME_COLOR.observe(this) { applyVisualTheme() }
+        Settings.BACKGROUND_COLOR.observe(this) { applyVisualTheme() }
         Settings.MATERIAL_DESIGN_3.observe(this) { applyVisualTheme() }
         Settings.DUAL_PANEL_CONTRAST.observe(this) { applyVisualTheme() }
         Settings.FILE_ICON_STYLE.observe(this) {
@@ -5112,12 +5192,7 @@ open class FileListActivity : AppActivity() {
                     true
                 }
                 14 -> {
-                    val fragment = activeFragment
-                    val names = fragment.viewModel.fileListStateful.value.orEmpty().map { it.name }.toSet()
-                    BatchRenameDialog.show(this, fragment.currentPath, fragment.selectedFiles.toList(), names) {
-                        fragment.clearSelectedFiles()
-                        fragment.reload()
-                    }
+                    activeFragment.showBatchRenameDialog()
                     true
                 }
                 15 -> {

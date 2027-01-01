@@ -1,3 +1,55 @@
+# OpenManager v3.8.41: OM Music, un reproductor de YouTube Music, y color de fondo
+
+### 🎵 OM Music (#55)
+- **Plugin nuevo en la tienda: YouTube Music con tu cuenta o sin ella.** Busca canciones, álbumes, artistas y listas, o empieza por la página de inicio. Se instala desde Plugins y Temas › Tienda y necesita Android 7 o posterior.
+- **Selección rápida en columnas de cuatro canciones** que se pasan de lado, con **«Reproducir todo»**; este botón está también en álbumes, artistas y listas. Cuando se acaban tus canciones sigue una radio de otras parecidas; se puede apagar.
+- **Inicio de sesión opcional**, en la página de Google: la selección rápida pasa a ser la tuya y aparecen tus listas, tus álbumes y las canciones que te gustan. La app no ve tu contraseña; la sesión se guarda en el teléfono y solo se envía a YouTube.
+- **Descargas automáticas:** dos veces al día, con Wi-Fi y batería suficiente, y sin notificaciones, deja en el teléfono las canciones que más probablemente pongas y quita las que dejas de escuchar. Eliges el espacio, y vienen apagadas.
+- **Sin conexión:** lo que escuchas entero se queda para volver a oírlo sin gastar datos, y puedes descargar una canción o una lista completa.
+- **Favoritas, listas propias e historial** en el teléfono, junto a la música que ya tienes en él. Letra sincronizada de LRCLIB, cola, temporizador de apagado, velocidad y controles en la notificación.
+- No es oficial. Está basado en [Prism](https://github.com/Yigder/Prism) (GPL-3.0).
+
+### 🎨 Apariencia (#56)
+- **Color de fondo:** en Ajustes, da color a los paneles, el menú lateral y las pantallas con los mismos 20 colores del tema, sin perder contraste. El negro AMOLED sigue negro.
+
+### 📌 Acceso rápido a tus servidores (#61)
+- **Un perfil SSH en la barra lateral:** en Conexiones › ⋮ del perfil › «Acceso rápido». Al tocarlo se abren sus archivos por SFTP en el panel activo, con la sesión de la terminal si está abierta o con los datos guardados. Abrir la app o la barra no conecta con nada.
+
+### 🔙 Atrás con root (#59)
+- **Con acceso root, Atrás sigue subiendo** desde el almacenamiento interno o la SD hasta `/`. Desde la 3.6.0 se paraba ahí y solo subía la fila «..». Sin root no cambia nada.
+
+### 🛠️ Corregido
+- **Instalar OpenManager desde OpenManager con root o Shizuku** ya no parece un cierre inesperado: avisa, termina la instalación y se vuelve a abrir. Antes la app se cerraba al actualizarse y no volvía.
+- Un plugin o un tema (`.omplugin`, `.omtheme`) dentro de un ZIP o en un servidor se abre en la tienda, y no en «Abrir con…».
+- En el aviso de actualización ya no se cortan los botones «Omitir versión» y «Ver en GitHub».
+
+# OpenManager v3.8.40: la app pesa un 11 % menos y opción para el orden de los nombres
+
+### 📦 Menos peso
+- **El APK baja de 31,0 a 27,6 MB con las mismas funciones** y sin descargar nada aparte. Las 14 versiones del framework de Android que se usan al recompilar APK y XML van juntas en un solo archivo, y se quedan fuera los iconos, textos y código de bibliotecas que la app no usaba.
+
+### 🔤 Orden de los nombres
+- **Nueva opción «Símbolos y A–Z antes que otros alfabetos»** en «Ordenar y vista». Con el móvil en chino, japonés u otros idiomas, los nombres que empiezan por punto, símbolo, número o letra latina van primero. Está apagada: si no la activas, todo sigue igual.
+
+# OpenManager v3.8.39: carpetas compartidas de macOS, Android/data con Shizuku en más móviles y barra lateral a tu gusto
+
+### 🌐 SMB con macOS (#44)
+- **Ya se ven las carpetas compartidas de un Mac** sin tener que escribir el nombre de cada una, y se puede subir a la lista desde dentro de una carpeta. Antes se iniciaba sesión y el listado fallaba con `STATUS_ACCESS_DENIED`.
+- Si el servidor había cerrado la conexión, se abre una nueva en lugar de mostrar el error.
+
+### 🔓 Shizuku (#51)
+- **Android/data en móviles donde Shizuku no llega a arrancar el servicio de archivos** (visto en un Xiaomi con MIUI): si tarda demasiado, OpenManager lo arranca con un comando de Shizuku.
+
+### 🗜️ Comprimidos
+- **Añadir, borrar, renombrar y editar dentro de un ZIP o APK que está en una carpeta de root o de Shizuku.** Antes solo funcionaba en el almacenamiento interno. Con root, el archivo conserva su propietario y sus permisos.
+- **El diálogo para crear un comprimido no salta:** las listas de nivel y de partes se abren al instante sin cerrar el teclado, y al cambiar de formato lo que no admite se desactiva en su sitio. Junto al nombre se ve la extensión que tendrá.
+
+### 📂 Paneles y barra lateral
+- **Cada panel vuelve a la carpeta en la que estaba** si Android cierra la app en segundo plano, por ejemplo mientras editas un APK. Antes los dos volvían al inicio.
+- **Las carpetas con miles de fotos se abren antes (#56):** con 3000 fotos, la lista tarda en aparecer alrededor de la mitad en Android 14 y un tercio menos en Android 11.
+- **Elige qué muestra la barra lateral (#57):** en Ajustes, o manteniendo pulsado «Local» o «Herramientas» en la propia barra.
+- **Renombrar varios archivos a la vez (#56)** también desde el menú de la pulsación larga.
+
 # OpenManager v3.8.38: análisis de disco, anotaciones y búsqueda en PDF, Markdown como página, reproductor de música nuevo, Dhizuku y formato .om
 
 ### 📊 Archivos (#46)

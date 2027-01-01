@@ -7,6 +7,7 @@ import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.widget.Toast
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -141,6 +142,40 @@ object ApkInstallHelper {
             "exit \$STATUS"
     }
 
+    /** Whether [apkFile] is this app: Android closes it in the middle of its own installation. */
+    private fun isThisApp(context: Context, apkFile: File): Boolean =
+        runCatching { context.packageManager.getPackageArchiveInfo(apkFile.path, 0)?.packageName }.getOrNull() == context.packageName
+
+    /**
+     * Installs this app itself with [script]. It goes on when Android closes the app, for which it
+     * leaves its session and the group of processes that are closed with it, and then opens [activity]
+     * again. While the app is still there, it waits for the result, as with any other.
+     */
+    fun buildSelfInstallScript(script: String, folder: String, activity: String): String {
+        val dir = folder.escapeShellArg()
+        val work = "for G in /sys/fs/cgroup/cgroup.procs /acct/cgroup.procs; do echo \$\$ > \$G; done 2>/dev/null\n" +
+            "${script.inSubshell()} > $dir/out 2>&1\n" +
+            "STATUS=\$?\n" +
+            "echo \$STATUS > $dir/status\n" +
+            "if [ \$STATUS = 0 ]; then sleep 1; am start -n ${activity.escapeShellArg()} >/dev/null 2>&1; fi\n" +
+            "sleep 5\n" +
+            "rm -rf $dir\n"
+        return "mkdir -p $dir && printf '%s' ${work.escapeShellArg()} > $dir/run.sh || exit 1\n" +
+            "\$(command -v setsid) sh $dir/run.sh </dev/null >/dev/null 2>&1 &\n" +
+            "N=0\n" +
+            "while [ ! -s $dir/status ] && [ \$N -lt 300 ]; do sleep 1; N=\$((N + 1)); done\n" +
+            "cat $dir/out\n" +
+            "exit \$(cat $dir/status || echo 1)"
+    }
+
+    /** [script], in the way that this app needs when [apkFile] is the app itself. */
+    private suspend fun forItself(context: Context, apkFile: File, script: String): String {
+        if (!isThisApp(context, apkFile)) return script
+        val activity = context.packageManager.getLaunchIntentForPackage(context.packageName)?.component ?: return script
+        withContext(Dispatchers.Main) { Toast.makeText(context.applicationContext, R.string.om_self_install_notice, Toast.LENGTH_LONG).show() }
+        return buildSelfInstallScript(script, "/data/local/tmp/om_self_${System.currentTimeMillis()}", activity.flattenToString())
+    }
+
     fun buildMultiApkPmSessionScript(
         stagingDir: String,
         stagedFiles: List<Pair<String, Long>>,
@@ -237,7 +272,7 @@ object ApkInstallHelper {
         else -> Installer.SYSTEM
     }
 
-    private fun stageFileItemToCache(
+    internal fun stageFileItemToCache(
         context: Context,
         file: FileItem,
         prefix: String,
@@ -387,7 +422,7 @@ object ApkInstallHelper {
         // Flags: -r (replace existing), -d (allow downgrade), -t (allow test packages), -g (grant permissions)
         val installCmd = "pm install -r -d -t $grantPermFlag$bypassLowTargetFlag${playInstallerFlag()}${targetTmpPath.escapeShellArg()}"
 
-        val script = buildApkPmScript(apkFile.absolutePath, targetTmpPath, installCmd)
+        val script = forItself(context, apkFile, buildApkPmScript(apkFile.absolutePath, targetTmpPath, installCmd))
 
         val result = try {
             Shell.cmd(script.inSubshell()).exec()
@@ -456,7 +491,7 @@ object ApkInstallHelper {
         val bypassLowTargetFlag = if (Build.VERSION.SDK_INT >= 34) "--bypass-low-target-sdk-block " else ""
         val installCmd = "pm install -r -d -t $grantPermFlag$bypassLowTargetFlag${playInstallerFlag()}${targetTmpPath.escapeShellArg()}"
 
-        val script = buildApkPmScript(apkFile.absolutePath, targetTmpPath, installCmd)
+        val script = forItself(context, apkFile, buildApkPmScript(apkFile.absolutePath, targetTmpPath, installCmd))
 
         val result = try {
             ShizukuShell.exec(script, timeoutSeconds = 60)

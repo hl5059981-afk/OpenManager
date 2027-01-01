@@ -218,6 +218,7 @@ object SettingsIconHelper {
             "key_custom_background_blur" -> IconSpec(R.drawable.visibility_icon_white_24dp, COLOR_CYAN)
             "key_custom_background_restore" -> IconSpec(R.drawable.ic_undo_24dp, COLOR_ORANGE)
             "key_theme_color" -> IconSpec(R.drawable.ic_palette_swatch_24dp, COLOR_PINK)
+            "key_background_color" -> IconSpec(R.drawable.ic_palette_swatch_24dp, COLOR_TEAL)
             "key_material_design_3" -> IconSpec(R.drawable.ic_palette_swatch_24dp, COLOR_VIOLET)
             "key_night_mode" -> IconSpec(R.drawable.ic_night_mode_24dp, COLOR_INDIGO)
             "key_black_night_mode" -> IconSpec(R.drawable.ic_amoled_oled_24dp, COLOR_VIOLET)

@@ -115,7 +115,7 @@ class SettingsFragment : Fragment() {
 
     private fun applySearchAndHeaderTheme(palette: OpenManagerPalette) {
         val density = resources.displayMetrics.density
-        if (palette.isAmoled || !palette.isDark) {
+        if (!palette.isPlainDark) {
             binding.appBarLayout.setBackgroundColor(palette.appBarBg)
             binding.toolbar.setTitleTextColor(palette.textPrimary)
             binding.toolbar.navigationIcon?.let {
@@ -126,7 +126,8 @@ class SettingsFragment : Fragment() {
         }
         val pillBg = when {
             palette.isAmoled -> 0xFF0F0F12.toInt()
-            palette.isDark -> 0xFF2B2B30.toInt()
+            palette.isPlainDark -> 0xFF2B2B30.toInt()
+            palette.isDark -> palette.cardBg
             else -> 0xFFF1F4F8.toInt()
         }
         binding.layoutSearchPill.background = GradientDrawable().apply {
@@ -211,7 +212,8 @@ class SettingsFragment : Fragment() {
         val density = resources.displayMetrics.density
         val unselectedBg = when {
             palette.isAmoled -> 0xFF101013.toInt()
-            palette.isDark -> 0xFF28282D.toInt()
+            palette.isPlainDark -> 0xFF28282D.toInt()
+            palette.isDark -> palette.cardBg
             else -> 0xFFF2F5F9.toInt()
         }
         for (holder in chipHolders) {

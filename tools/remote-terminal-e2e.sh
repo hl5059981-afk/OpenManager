@@ -12053,7 +12053,7 @@ adb shell am force-stop $PKG; sleep 1
 adb shell rm -f /sdcard/om_b64_e2e.txt
 rm -f "$OUT/om_b64_e2e.txt"
 
-# 4. Back stops at storage boundary (/sdcard) even when rooted + Rename dialog Paste button
+# 4. Back stops at the storage boundary (/sdcard) without root + Rename dialog Paste button
 adb shell rm -rf /sdcard/om_back_test && adb shell mkdir -p /sdcard/om_back_test/sub
 adb shell "echo test > /sdcard/om_back_test/rename_me.txt"
 adb shell am start -W -n "$MAIN" -a android.intent.action.VIEW \
@@ -12065,7 +12065,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 adb shell input keyevent KEYCODE_BACK; sleep 2
 shot 52d_back_storage_boundary
 if find_text "Download" "om_back_test" >/dev/null && ! find_text "emulated" "system_apex" >/dev/null; then
-    pass "Back stops at storage root (/storage/emulated/0) even when rooted"
+    pass "Back stops at storage root (/storage/emulated/0) without root"
 else
     fail "Back climbed past storage boundary or left explorer"
 fi

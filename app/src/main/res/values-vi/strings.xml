@@ -836,6 +836,4 @@
     <string name="om_pdf_annot_not_writable">Không thể thay đổi tệp này tại vị trí của nó. Bạn có thể lưu một bản sao có chú thích.</string>
     <string name="om_pdf_annot_save_failed">Không thể lưu chú thích: %1$s</string>
     <string name="om_pdf_annot_left_apart">Phiên bản mới không thể thay thế tài liệu. Tệp đầy đủ nằm trong cùng thư mục với tên “%1$s”.</string>
-    <string name="settings_liquid_glass_title">Kính lỏng</string>
-    <string name="settings_liquid_glass_summary">Bật hiệu ứng kính bán trong suốt cho thanh công cụ, thẻ và bề mặt điều hướng.</string>
 </resources>

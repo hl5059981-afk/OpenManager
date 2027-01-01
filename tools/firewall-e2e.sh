@@ -3,7 +3,7 @@
 # root, which is run with the su of adb because the emulator gives none to the apps.
 set -u
 
-PKG="${APP_ID:-com.y.om}"
+PKG=com.y.om
 MAIN=$PKG/me.zhanghai.android.files.filelist.FileListActivity
 BLOCKED=com.android.settings
 FAILED=0

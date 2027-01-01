@@ -655,7 +655,7 @@
     <string name="about_licenses_title">许可证</string>
     <string name="about_privacy_policy_title">隐私权政策</string>
     <string name="about_author_title">作者</string>
-    <string name="about_author_name_title" translatable="false"> </string>
+    <string name="about_author_name_title" translatable="false">Uamo11</string>
     <string name="about_author_github_title">在 GitHub 上关注</string>
     <string name="om_editor_font">字体</string>
     <string name="om_editor_font_mono">OpenManager Mono</string>
@@ -706,8 +706,8 @@
     <string name="om_sqlite_update_error_format">无法修改该值：%1$s</string>
     <string name="om_sqlite_save_error_format">无法保存数据库：%1$s</string>
     <string name="om_sqlite_saved">数据库已保存，所有者和权限已恢复</string>
-    <string name="about_base_project_note">基于 Material Files（GPL-3.0）；保留原项目许可与版权声明</string>
-    <string name="about_donate_title"> </string>
+    <string name="about_base_project_note">基于 Hai Zhang 的 Material Files（GPL-3.0）</string>
+    <string name="about_donate_title">捐赠</string>
     <string name="about_donate_summary">OpenManager 免费且无广告。如果它对你有帮助，欢迎支持它的开发。</string>
     <string name="about_donate_crypto_title">通过 Crypto 捐赠</string>
     <string name="about_donate_crypto_subtitle">点击币种即可复制地址</string>
@@ -934,6 +934,4 @@
     <string name="om_pdf_annot_not_writable">无法在原位置更改此文件。您可以保存带有批注的副本。</string>
     <string name="om_pdf_annot_save_failed">无法保存批注：%1$s</string>
     <string name="om_pdf_annot_left_apart">新版本未能替换原文档。完整文件位于同一文件夹中，名为“%1$s”。</string>
-    <string name="settings_liquid_glass_title">液态玻璃</string>
-    <string name="settings_liquid_glass_summary">为工具栏、卡片和导航表面启用半透明玻璃质感</string>
 </resources>

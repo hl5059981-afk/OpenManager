@@ -1031,6 +1031,4 @@
     <string name="om_pdf_annot_not_writable">Этот файл нельзя изменить там, где он находится. Можно сохранить копию с аннотациями.</string>
     <string name="om_pdf_annot_save_failed">Не удалось сохранить аннотации: %1$s</string>
     <string name="om_pdf_annot_left_apart">Новая версия не смогла заменить документ. Она целиком находится в той же папке под именем «%1$s».</string>
-    <string name="settings_liquid_glass_title">Жидкое стекло</string>
-    <string name="settings_liquid_glass_summary">Включает полупрозрачный стеклянный эффект для панелей инструментов, карточек и элементов навигации.</string>
 </resources>

@@ -4380,6 +4380,4 @@
     <string name="om_pdf_annot_not_writable">Este archivo no se puede cambiar donde está. Puedes guardar una copia con tus anotaciones.</string>
     <string name="om_pdf_annot_save_failed">No se pudieron guardar las anotaciones: %1$s</string>
     <string name="om_pdf_annot_left_apart">La versión nueva no pudo ocupar el lugar del documento. Está completa en la misma carpeta, con el nombre «%1$s».</string>
-    <string name="settings_liquid_glass_title">Cristal líquido</string>
-    <string name="settings_liquid_glass_summary">Activa un aspecto de cristal translúcido en las barras de herramientas, tarjetas y superficies de navegación.</string>
 </resources>

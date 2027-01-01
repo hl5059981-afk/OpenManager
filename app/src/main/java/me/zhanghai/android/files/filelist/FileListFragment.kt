@@ -128,6 +128,7 @@ import me.zhanghai.android.files.provider.archive.outermostArchiveFile
 import me.zhanghai.android.files.provider.linux.SdCardAccess
 import me.zhanghai.android.files.provider.linux.isLinuxPath
 import me.zhanghai.android.files.compat.pathFileCompat
+import me.zhanghai.android.files.provider.root.SuperuserDetector
 import me.zhanghai.android.files.provider.sftp.isSftpRoot
 import me.zhanghai.android.files.provider.sftp.sftpAuthority
 import me.zhanghai.android.files.provider.root.DeadManProtectionManager
@@ -152,6 +153,7 @@ import me.zhanghai.android.files.ui.bindToLifecycle
 import me.zhanghai.android.files.ui.dismissSafely
 import me.zhanghai.android.files.ui.isUiAlive
 import me.zhanghai.android.files.ui.runWithProgressDialog
+import me.zhanghai.android.files.util.getParcelableSafe
 import me.zhanghai.android.files.util.Haptics
 import me.zhanghai.android.files.util.DebouncedRunnable
 import me.zhanghai.android.files.util.Failure
@@ -652,7 +654,28 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         if (activity !is FileListActivity) {
             setHasOptionsMenu(true)
         }
+        // A folder of a server or a document that is gone must not keep the app from opening.
+        restoredPath = try {
+            savedInstanceState?.getParcelableSafe<Parcelable>(STATE_CURRENT_PATH) as? Path
+        } catch (e: RuntimeException) {
+            android.util.Log.w("OMPanels", "Cannot restore the folder", e)
+            null
+        }
     }
+
+    /**
+     * Editing an app takes memory and Android may end the process meanwhile, view model included:
+     * both panels came back at home instead of where they were (TG #1347).
+     */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // Restored and never shown again: what it was given back is still the folder it is in.
+        val path = (if (viewModel.hasTrail) viewModel.currentPath else restoredPath) as? Parcelable ?: return
+        outState.putParcelable(STATE_CURRENT_PATH, path)
+    }
+
+    /** The folder this panel was in when Android ended the process, until the panel opens it. */
+    private var restoredPath: Path? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -962,7 +985,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     }
                 }
             }
-            viewModel.resetTo(path ?: homeDirectory)
+            viewModel.resetTo(restoredPath ?: path ?: homeDirectory)
+            restoredPath = null
             if (pickOptions != null) {
                 if (me.zhanghai.android.files.BuildConfig.DEBUG) {
                     android.util.Log.d("OMPick", "mode=${pickOptions.mode} multiple=${pickOptions.allowMultiple} types=${pickOptions.mimeTypes.joinToString { it.value }}")
@@ -1002,6 +1026,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         Settings.NIGHT_MODE.observe(viewLifecycleOwner) { refreshVisualTheme() }
         Settings.BLACK_NIGHT_MODE.observe(viewLifecycleOwner) { refreshVisualTheme() }
         Settings.THEME_COLOR.observe(viewLifecycleOwner) { refreshVisualTheme() }
+        Settings.BACKGROUND_COLOR.observe(viewLifecycleOwner) { refreshVisualTheme() }
         Settings.MATERIAL_DESIGN_3.observe(viewLifecycleOwner) { refreshVisualTheme() }
         Settings.DUAL_PANEL_CONTRAST.observe(viewLifecycleOwner) { refreshVisualTheme() }
         Settings.FILE_ICON_STYLE.observe(viewLifecycleOwner) {
@@ -1044,6 +1069,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         viewModel.fileListLiveData.observe(viewLifecycleOwner) { onFileListChanged(it) }
         Settings.FILE_LIST_SHOW_HIDDEN_FILES.observe(viewLifecycleOwner) {
             onShowHiddenFilesChanged(it)
+        }
+        Settings.FILE_LIST_SORT_SYMBOLS_LATIN_FIRST.observe(viewLifecycleOwner) {
+            updateAdapterFileList()
         }
     }
 
@@ -1994,10 +2022,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     /**
-     * Whether [path] is the top of a storage (internal storage, SD card, USB): Back stops here so
-     * pressing Back repeatedly stays inside user storage instead of climbing into `/storage` or
-     * `/`. Rooted users can still climb above storage by tapping `..` or opening the side menu.
+     * Whether Back stops at [path]: the top of a storage (internal storage, SD card, USB), as
+     * above it are system folders that an app cannot read. With root it goes on up to `/`.
      */
+    private fun stopsBackAt(path: Path): Boolean =
+        !SuperuserDetector.isRootGranted && isStorageBoundary(path)
+
+    /** Whether [path] is the top of a storage (internal storage, SD card, USB). */
     fun isStorageBoundary(path: Path): Boolean {
         if (path.isArchivePath || !path.isLinuxPath) return false
         val file = try { path.toFile().absoluteFile } catch (_: Throwable) { return false }
@@ -2064,7 +2095,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             navigateUp()
             return
         }
-        if (me.zhanghai.android.files.provider.root.SuperuserDetector.cachedStatus?.isRootGranted != true) {
+        if (!SuperuserDetector.isRootGranted) {
             return
         }
         collapseSearchView()
@@ -2077,7 +2108,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private fun goBackSafely() {
         collapseSearchView()
-        if (isHomeOrRootPath(currentPath) || isStorageBoundary(currentPath)) {
+        if (isHomeOrRootPath(currentPath) || stopsBackAt(currentPath)) {
             return
         }
         markFolderWeLeave()
@@ -2220,6 +2251,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             setText(R.string.om_sort_dirs_first)
             isChecked = sort.isDirectoriesFirst
         }
+        val symbolsAndLatinFirst = android.widget.CheckBox(context).apply {
+            id = SORT_SYMBOLS_LATIN_FIRST_ID
+            setText(R.string.om_sort_symbols_latin_first)
+            isChecked = Settings.FILE_LIST_SORT_SYMBOLS_LATIN_FIRST.valueCompat
+        }
         val padding = (22 * density).toInt()
         val content = android.widget.LinearLayout(context).apply {
             orientation = android.widget.LinearLayout.VERTICAL
@@ -2230,6 +2266,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             addView(pathSpecific)
             addView(descending)
             addView(directoriesFirst)
+            addView(symbolsAndLatinFirst)
         }
         val host = activity as? FileListActivity
         val title = when {
@@ -2251,6 +2288,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 if (order != viewModel.sortOptions.order) viewModel.setSortOrder(order)
                 if (directoriesFirst.isChecked != viewModel.sortOptions.isDirectoriesFirst) {
                     viewModel.setSortDirectoriesFirst(directoriesFirst.isChecked)
+                }
+                if (symbolsAndLatinFirst.isChecked != Settings.FILE_LIST_SORT_SYMBOLS_LATIN_FIRST.valueCompat) {
+                    Settings.FILE_LIST_SORT_SYMBOLS_LATIN_FIRST.putValue(symbolsAndLatinFirst.isChecked)
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
@@ -2357,6 +2397,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         val showHidden = Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat
         val sortOptions = viewModel.sortOptionsOrDefault
+        val symbolsAndLatinFirst = Settings.FILE_LIST_SORT_SYMBOLS_LATIN_FIRST.valueCompat
         val isSearching = viewModel.searchState.isSearching
         val path = currentPath
         val hasParent = !isHomeOrRootPath(path) && path.parentOrArchiveParent != null
@@ -2380,7 +2421,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 parentItem = parentItem,
                 previousList = previousList,
                 computeDiff = true,
-                pinned = pinned
+                pinned = pinned,
+                symbolsAndLatinFirst = symbolsAndLatinFirst
             )
             adapter.searchRoot = if (isSearching) path else null
             adapter.applyPreparedList(prepared, isSearching, isSharedStorage)
@@ -2401,7 +2443,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 parentItem = parentItem,
                 previousList = previousList,
                 computeDiff = true,
-                pinned = pinned
+                pinned = pinned,
+                symbolsAndLatinFirst = symbolsAndLatinFirst
             )
             withContext(Dispatchers.Main) {
                 if (gen != listPrepareGeneration || !isAdded || view == null) {
@@ -3380,10 +3423,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             openApk(file)
             return
         }
-        if (!file.attributes.isDirectory && !file.path.isArchivePath && file.path.isLinuxPath &&
-            (ext == "omplugin" || ext == "omtheme")
-        ) {
-            me.zhanghai.android.files.extensions.OmStoreActivity.start(requireContext(), pathString)
+        if (!file.attributes.isDirectory && (ext == "omplugin" || ext == "omtheme")) {
+            openExtension(file)
             return
         }
         if (!file.attributes.isDirectory && !file.path.isArchivePath && file.path.isLinuxPath) {
@@ -3411,6 +3452,27 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
         }
         openFileDefault(file)
+    }
+
+    /** The store installs a plugin or a theme from a file: one in an archive or on a server is copied first. */
+    private fun openExtension(file: FileItem) {
+        val path = file.path
+        if (path.isLinuxPath) {
+            me.zhanghai.android.files.extensions.OmStoreActivity.start(requireContext(), path.toString())
+            return
+        }
+        val hostActivity = activity ?: return
+        hostActivity.runWithProgressDialog(title = file.name, initialMessage = getString(R.string.loading), cancelButton = true) {
+            val copy = withContext(Dispatchers.IO) {
+                runCatching {
+                    hostActivity.cacheDir.listFiles { old -> old.name.startsWith(EXTENSION_COPY) }?.forEach { it.delete() }
+                    ApkInstallHelper.stageFileItemToCache(hostActivity, file, EXTENSION_COPY)
+                }
+            }
+            if (!hostActivity.isUiAlive) return@runWithProgressDialog
+            copy.onSuccess { me.zhanghai.android.files.extensions.OmStoreActivity.start(hostActivity, it.path) }
+                .onFailure { Toast.makeText(hostActivity, it.localizedMessage ?: it.toString(), Toast.LENGTH_LONG).show() }
+        }
     }
 
     private fun openFileDefault(file: FileItem, archivedHead: FileHead? = null) {
@@ -4129,6 +4191,15 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         MtFileMenuHelper.show(this, file)
     }
 
+    /** Renames all the selected files with a pattern. */
+    fun showBatchRenameDialog() {
+        val names = viewModel.fileListStateful.value.orEmpty().map { it.name }.toSet()
+        BatchRenameDialog.show(requireActivity(), currentPath, selectedFiles.toList(), names) {
+            clearSelectedFiles()
+            reload()
+        }
+    }
+
     fun showCreateFileDialog() {
         CreateFileDialogFragment.show(this)
     }
@@ -4667,9 +4738,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             if (isHomeOrRootPath(current)) {
                 return false
             }
-            // Without root, Back stops at the storage (internal, SD card): above it are system
-            // folders an app cannot read. "/" stays reachable from the side menu.
-            if (isStorageBoundary(current)) return false
+            // "/" stays reachable from the side menu.
+            if (stopsBackAt(current)) return false
             return viewModel.canNavigateUpBreadcrumb || current.parentOrArchiveParent != null
         }
 
@@ -5019,8 +5089,12 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     companion object {
+        /** The start of the name of the copy of a plugin that was in an archive or on a server. */
+        private const val EXTENSION_COPY = "om_extension"
+        private const val STATE_CURRENT_PATH = "om_panel_current_path"
         private const val VIEW_TYPE_ID_BASE = 1000
         private const val SORT_BY_ID_BASE = 1200
+        private const val SORT_SYMBOLS_LATIN_FIRST_ID = 1210
         private const val VIEW_SCOPE_FOLDER_ID = 1100
         private const val VIEW_SCOPE_ALL_ID = 1101
         private const val ACTION_VIEW_DOWNLOADS =
