@@ -278,22 +278,23 @@ class UpdateCheckerLogicTest {
     }
 
     @Test
-    fun testAutoUpdateDefaultIsOnAndToggleableInSettings() {
+    fun testAutoUpdateIsOptInAndHiddenFromSettings() {
         val prefsFile = resolveMainFile("res/values/donottranslate_prefs.xml")
         assertTrue("donottranslate_prefs.xml must exist", prefsFile.exists())
         val prefsXml = prefsFile.readText()
         assertTrue(
-            "pref_default_value_auto_check_updates must default to true",
-            prefsXml.contains("<bool name=\"pref_default_value_auto_check_updates\">true</bool>")
+            "pref_default_value_auto_check_updates must default to false",
+            prefsXml.contains("<bool name=\"pref_default_value_auto_check_updates\">false</bool>")
         )
 
         val settingsFile = resolveMainFile("res/xml/settings.xml")
         assertTrue("settings.xml must exist", settingsFile.exists())
         val settingsXml = settingsFile.readText()
-        assertTrue(
-            "Settings must expose SwitchPreferenceCompat for pref_key_auto_check_updates",
-            settingsXml.contains("<SwitchPreferenceCompat") &&
-                settingsXml.contains("@string/pref_key_auto_check_updates")
+        assertFalse(
+            "Automatic update controls must not be exposed in settings",
+            settingsXml.contains("@string/pref_key_auto_check_updates") ||
+                settingsXml.contains("@string/pref_key_check_for_update") ||
+                settingsXml.contains("@string/pref_key_acknowledgement")
         )
     }
 

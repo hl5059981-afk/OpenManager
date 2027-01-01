@@ -142,9 +142,11 @@ class SettingsUiAndPerformanceLogicTest {
             "SimpleMenuPreference should be replaced by IconMenuPreference in settings.xml",
             xml.contains("rikka.preference.SimpleMenuPreference")
         )
-        assertTrue(
-            "Auto update toggle must remain SwitchPreferenceCompat",
-            xml.contains("<SwitchPreferenceCompat") && xml.contains("@string/pref_key_auto_check_updates")
+        assertFalse(
+            "Automatic update controls must be removed from settings",
+            xml.contains("@string/pref_key_auto_check_updates") ||
+                xml.contains("@string/pref_key_check_for_update") ||
+                xml.contains("@string/pref_key_acknowledgement")
         )
     }
 
