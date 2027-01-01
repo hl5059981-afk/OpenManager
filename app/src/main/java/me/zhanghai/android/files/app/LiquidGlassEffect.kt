@@ -294,7 +294,7 @@ object LiquidGlassEffect {
             android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
             android.content.res.Configuration.UI_MODE_NIGHT_YES
 
-    private inline fun visit(view: View, action: (View) -> Unit) {
+    private fun visit(view: View, action: (View) -> Unit) {
         action(view)
         if (view is ViewGroup) {
             for (index in 0 until view.childCount) visit(view.getChildAt(index), action)

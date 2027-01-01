@@ -110,6 +110,7 @@ android {
                     '/META-INF/DEPENDENCIES',
                     '/META-INF/INDEX.LIST',
                     'META-INF/*.version',
+                    '/frameworks/android/**',
                     // What ANTLR's tool writes parsers in other languages with: smali only runs one.
                     '/org/antlr/codegen/**',
                     '/org/antlr/tool/templates/**',
@@ -151,6 +152,7 @@ android.sourceSets.main.jniLibs.srcDirs += omSentinelOut
 android.sourceSets.test.java.srcDir rootProject.file('tools/java-tools/src')
 // The MCP plugin (tools/mcp) uses the engines of the app: it is compiled with the tests, against it.
 android.sourceSets.test.kotlin.srcDir rootProject.file('tools/mcp/src')
+android.sourceSets.test.kotlin.srcDir rootProject.file('tools/music/src')
 tasks.register('buildOmSentinel') {
     def crateDir = rootProject.file('native/om-sentinel')
     inputs.dir(new File(crateDir, 'src'))
@@ -603,6 +605,9 @@ dependencies {
     implementation "org.commonmark:commonmark-ext-gfm-strikethrough:$commonmark_version"
     implementation "org.commonmark:commonmark-ext-task-list-items:$commonmark_version"
     implementation "org.commonmark:commonmark-ext-autolink:$commonmark_version"
+
+    // Reads assets/frameworks.xz.
+    implementation 'org.tukaani:xz:1.10'
 
     // Dex Editor Plus: smali-dexlib2, smali-baksmali, and smali
     def smali_version = '3.0.9'
