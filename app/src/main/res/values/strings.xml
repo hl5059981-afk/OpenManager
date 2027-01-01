@@ -4487,4 +4487,7 @@
     <string name="om_pdf_annot_left_apart">The new version could not take the place of the document. It is complete in the same folder, with the name “%1$s”.</string>
     <string name="settings_liquid_glass_title">Liquid glass</string>
     <string name="settings_liquid_glass_summary">Enable a translucent glass appearance for toolbars, cards, and navigation surfaces.</string>
+
+    <string name="settings_liquid_glass_title">Liquid glass</string>
+    <string name="settings_liquid_glass_summary">Frosted glass panels with real background blur and translucent highlights.</string>
 </resources>
